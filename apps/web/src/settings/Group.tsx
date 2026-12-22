@@ -17,15 +17,7 @@ import { useWide } from "../useWide.ts";
 import s from "./Settings.module.css";
 
 export type GroupId =
-  | "targets"
-  | "week"
-  | "goal"
-  | "you"
-  | "google"
-  | "people"
-  | "records"
-  | "invites"
-  | "account";
+  "targets" | "week" | "goal" | "you" | "google" | "people" | "records" | "invites" | "account";
 
 /** The name and the mark of every group: in the list of the website and in the rows of a phone. */
 export const GROUPS: Record<GroupId, { name: string; icon: LucideIcon }> = {

@@ -10,4 +10,13 @@ class ResizeObserverStub {
 }
 globalThis.ResizeObserver ??= ResizeObserverStub as unknown as typeof ResizeObserver;
 
+// jsdom's own window is narrow and moves. A test that says nothing of the reader has the website on a
+// wide screen, with no motion to wait for; one that does stubs this itself.
+window.matchMedia = ((media: string) => ({
+  media,
+  matches: true,
+  addEventListener() {},
+  removeEventListener() {},
+})) as unknown as typeof window.matchMedia;
+
 afterEach(cleanup);
