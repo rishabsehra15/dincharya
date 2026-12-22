@@ -9,12 +9,12 @@
     "demo": "tsx src/demo.ts"
   },
   "dependencies": {
-    "@hono/node-server": "^2.1.13",
-    "hono": "^4.13.23",
+    "@dincharya/demo": "*",
     "@dincharya/engine": "*",
     "@dincharya/google-health": "*",
     "@dincharya/portal": "*",
     "@dincharya/store": "*",
-    "@dincharya/demo": "*"
+    "@hono/node-server": "^2.1.13",
+    "hono": "^5.0.3"
   }
 }
