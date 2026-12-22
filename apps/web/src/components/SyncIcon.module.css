@@ -1,0 +1,27 @@
+/* One mark turns into the other by scale and blur, not by a jump. */
+.idle,
+.done {
+  animation: swap 260ms var(--ease);
+}
+
+.done {
+  color: var(--good-ink);
+}
+
+.turning {
+  animation: turn 900ms linear infinite;
+}
+
+@keyframes swap {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+    transform: scale(0.5);
+  }
+}
+
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -1,0 +1,147 @@
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  /* What is under the sheet steps back: darker, and out of focus. */
+  background: var(--scrim);
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+  animation: dim 260ms ease-out;
+}
+
+.sheet {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 560px;
+  max-height: min(86dvh, 720px);
+  background: var(--sheet);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  backdrop-filter: blur(30px) saturate(180%);
+  border-radius: 34px 34px 0 0;
+  box-shadow:
+    0 0 0 0.5px var(--edge),
+    var(--shadow-pop);
+  outline: none;
+  animation: rise 320ms var(--ease);
+}
+
+/* On a phone the head is the handle: a pull down closes the sheet. */
+.head {
+  position: relative;
+  touch-action: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding: 20px 12px 8px 24px;
+}
+
+.head::before {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  width: 40px;
+  height: 5px;
+  margin-left: -20px;
+  border-radius: 3px;
+  background: var(--tint-2);
+}
+
+.head h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  color: var(--ink-2);
+}
+
+.close svg {
+  box-sizing: content-box;
+  padding: 6px;
+  border-radius: 50%;
+  background: var(--shade);
+}
+
+.body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 24px calc(28px + var(--safe-b));
+}
+
+.scrim[data-closing] {
+  animation: dim 180ms ease-in reverse forwards;
+}
+
+.scrim[data-closing] .sheet {
+  animation: rise 180ms ease-in reverse forwards;
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+
+@keyframes dim {
+  from {
+    background: transparent;
+    -webkit-backdrop-filter: blur(0);
+    backdrop-filter: blur(0);
+  }
+}
+
+/* A wide screen shows the sheet as a centred card. */
+@media (min-width: 900px) {
+  .scrim {
+    align-items: center;
+  }
+  .sheet {
+    border-radius: 34px;
+    animation: pop 320ms var(--spring);
+  }
+  .head {
+    padding: 20px 18px 12px 30px;
+    touch-action: auto;
+  }
+  .head::before {
+    display: none;
+  }
+  .body {
+    padding: 0 30px 30px;
+  }
+  /* As wide as what it holds, so that a short table is a small sheet. */
+  .sheet[data-wide] {
+    width: fit-content;
+    min-width: 440px;
+    max-width: min(1080px, calc(100vw - 64px));
+    max-height: min(88dvh, 860px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scrim,
+  .sheet {
+    animation: none;
+  }
+}

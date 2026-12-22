@@ -1,0 +1,292 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  background: var(--air);
+}
+
+/* While a sheet is open the screen under it does not scroll. */
+html[data-sheet] {
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: var(--t-md);
+  line-height: 1.45;
+  font-feature-settings: "kern";
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+input,
+select,
+textarea {
+  font-size: var(--field-font);
+}
+
+button {
+  cursor: pointer;
+}
+
+/* The browser's own button in a file field, drawn as the app's quiet button. */
+::file-selector-button {
+  margin-right: 10px;
+  padding: 5px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--tint-2);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+::selection {
+  background: var(--select);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+/* A page title takes the focus after a route change, and the content from the skip link. Neither
+   is a control, so neither draws the ring. */
+h1[tabindex="-1"]:focus,
+main:focus {
+  outline: none;
+}
+
+/* The way past the bar: the first control of the page, seen only while it has the focus. */
+.skip-link {
+  position: fixed;
+  top: calc(var(--safe-t) + var(--s-3));
+  left: var(--s-3);
+  z-index: 100;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--s-5);
+  border-radius: 999px;
+  background: var(--glass-solid);
+  color: var(--ink);
+  font-weight: 650;
+  box-shadow: var(--shadow-pop);
+  clip-path: inset(50%);
+}
+
+.skip-link:focus {
+  clip-path: none;
+}
+
+* {
+  scrollbar-color: var(--scroll) transparent;
+  scrollbar-width: thin;
+}
+
+.num,
+table,
+time {
+  font-variant-numeric: tabular-nums;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/*
+ * The two materials.
+ *
+ * `card` carries content. The air behind it is already soft, so it needs no blur of its own: many
+ * cards cost nothing. `glass` floats: what scrolls under it is blurred, brightened and, where the
+ * browser can, bent at the edge (see Lens.tsx). Both catch the light on a rim that is bright at
+ * the top left and at the bottom right. Glass never lies on glass.
+ */
+.card,
+.glass {
+  position: relative;
+  isolation: isolate;
+}
+
+.card {
+  background: var(--card);
+  border-radius: var(--group-radius);
+  box-shadow:
+    0 0 0 0.5px var(--edge),
+    var(--shadow-card);
+}
+
+.glass {
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(22px) saturate(190%);
+  backdrop-filter: blur(22px) saturate(190%);
+  box-shadow:
+    0 0 0 0.5px var(--edge),
+    inset 0 0 14px rgba(255, 255, 255, 0.12),
+    var(--shadow-float);
+}
+
+.glass[data-lens] {
+  backdrop-filter: var(--lens) blur(7px) saturate(180%);
+}
+
+.card::before,
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    var(--rim-hi),
+    var(--rim-lo) 32%,
+    transparent 52%,
+    var(--rim-lo) 72%,
+    var(--rim-hi)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+/* A person who asks the system for less transparency gets solid surfaces and a still backdrop. */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --card: var(--panel);
+    --card-2: var(--panel);
+    --glass: var(--glass-solid);
+    --sheet: var(--panel);
+  }
+
+  .glass,
+  .glass[data-lens] {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --card: var(--panel);
+    --glass: var(--glass-solid);
+    --sheet: var(--panel);
+    --edge: var(--ink-3);
+    --ink-3: var(--ink-2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    /* biome-ignore lint/complexity/noImportantStyles: reduced motion must win over every component rule */
+    transition-duration: 0.01ms !important;
+    /* biome-ignore lint/complexity/noImportantStyles: reduced motion must win over every component rule */
+    animation-duration: 0.01ms !important;
+    /* biome-ignore lint/complexity/noImportantStyles: an endless drift would flicker at this speed */
+    animation-iteration-count: 1 !important;
+  }
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--s1);
+}
+
+/* One screen turns into the next: a short cross-fade, while what floats stands still. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 220ms;
+  animation-timing-function: var(--ease);
+}
+
+/* The one card that both screens share changes its place and size between them. */
+[data-hero] {
+  view-transition-name: hero;
+}
+
+::view-transition-group(hero) {
+  z-index: 5;
+  animation-duration: 420ms;
+  animation-timing-function: var(--ease);
+}
+
+::view-transition-image-pair(hero) {
+  overflow: hidden;
+  border-radius: var(--group-radius);
+}
+
+::view-transition-old(hero),
+::view-transition-new(hero) {
+  height: 100%;
+  overflow: clip;
+  object-fit: cover;
+  object-position: top;
+}
+
+::view-transition-group(app-bar),
+::view-transition-group(app-tabs) {
+  z-index: 10;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none;
+  }
+}

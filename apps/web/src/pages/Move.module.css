@@ -1,0 +1,91 @@
+i.mark {
+  flex: none;
+  width: 16px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--s1);
+}
+
+i.mark[data-mark="usual"] {
+  height: 0;
+  border-top: 2px dashed var(--s-mute);
+  border-radius: 0;
+  background: none;
+}
+
+/* ---------- the hours of two weeks ---------- */
+
+.hours {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 3px;
+  font-variant-numeric: tabular-nums;
+}
+
+.hours thead td,
+.hours tbody th {
+  width: 46px;
+}
+
+.hours thead th {
+  padding: 0;
+  overflow: visible;
+  color: var(--ink-3);
+  font-size: 11px;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.hours tbody th {
+  padding: 0;
+  color: var(--ink-3);
+  font-size: var(--t-xs);
+  font-weight: 500;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.hours b {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.hours tbody td {
+  height: 20px;
+  padding: 0;
+  border-radius: 6px;
+  background: color-mix(in oklab, var(--s2) calc(var(--v) * 100%), var(--well));
+}
+
+.hours tbody td[data-asleep] {
+  background: none;
+  box-shadow: inset 0 0 0 1.5px var(--rule-soft);
+}
+
+i.ramp {
+  width: 64px;
+  background: linear-gradient(90deg, var(--tint), var(--s2));
+}
+
+i.asleep {
+  background: none;
+  box-shadow: inset 0 0 0 1.5px var(--rule);
+}
+
+@media (max-width: 899.98px) {
+  .hours {
+    border-spacing: 1.5px;
+  }
+
+  .hours thead td,
+  .hours tbody th {
+    width: 42px;
+  }
+
+  .hours tbody td {
+    height: 18px;
+    border-radius: 4px;
+  }
+}

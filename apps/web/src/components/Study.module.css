@@ -1,0 +1,164 @@
+/* Research, as a person can read it: a finding, how many people it rests on, and the paper. */
+
+/* ---------- the grade ---------- */
+
+.gauge {
+  display: inline-flex;
+  flex: none;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.gauge i {
+  width: 4px;
+  height: 6px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--s1) 26%, transparent);
+}
+
+.gauge i:nth-child(2) {
+  height: 9px;
+}
+
+.gauge i:nth-child(3) {
+  height: 12px;
+}
+
+.gauge[data-level="1"] i:nth-child(1),
+.gauge[data-level="2"] i:nth-child(-n + 2),
+.gauge[data-level="3"] i {
+  background: var(--s1);
+}
+
+.gauge[data-level="0"] i {
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--ink-3);
+}
+
+.evidence {
+  display: grid;
+  gap: 4px;
+  padding: 14px 16px;
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--s1) 10%, transparent);
+  color: var(--ink-2);
+  font-size: var(--t-sm);
+  line-height: 1.45;
+}
+
+.evidence p:first-child {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--ink);
+  font-size: var(--t-base);
+}
+
+.evidence .gauge {
+  transform: scale(1.25);
+  transform-origin: left bottom;
+  margin-right: 4px;
+}
+
+/* ---------- a study ---------- */
+
+.study {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  min-width: 0;
+  padding: 16px;
+  border-radius: 20px;
+  background: var(--well);
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 12px;
+  color: var(--ink-2);
+  font-size: var(--t-sm);
+}
+
+.kind {
+  color: var(--ink-2);
+  font-weight: 650;
+}
+
+.people b {
+  color: var(--ink);
+  font-size: var(--t-base);
+}
+
+.crowd {
+  display: block;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--tint);
+}
+
+.crowd i {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--grow));
+}
+
+.finding {
+  color: var(--ink);
+  font-size: var(--t-base);
+  font-weight: 550;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.who,
+.uses {
+  color: var(--ink-3);
+  font-size: var(--t-sm);
+  line-height: 1.35;
+}
+
+.paper {
+  align-self: end;
+  margin-top: auto;
+  color: var(--ink-2);
+  font-size: var(--t-sm);
+}
+
+.paper a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 32px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.paper a svg {
+  flex: none;
+  color: var(--ink-3);
+}
+
+.paper b {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.paper cite {
+  font-style: normal;
+}
+
+.paper a:hover b {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (pointer: coarse) {
+  .paper a {
+    min-height: 44px;
+  }
+}

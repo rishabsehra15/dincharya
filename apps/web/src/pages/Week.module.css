@@ -1,0 +1,93 @@
+.checks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
+  gap: var(--grid-gap);
+}
+
+/* With an odd number of questions the first takes a row of its own, so that no gap is left. */
+@media (min-width: 900px) {
+  .checks > :first-child:nth-last-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+.check {
+  --c: var(--s-mute);
+  --c-ink: var(--ink-2);
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 18px 20px 20px;
+}
+
+/* The card's one tone: grey while nothing is judged, ink on track, green for a target met, amber
+   to watch, orange outside the range or target. */
+.check[data-tone="ink"] {
+  --c: var(--ink);
+  --c-ink: var(--ink);
+}
+
+.check[data-tone="good"] {
+  --c: var(--good-ink);
+  --c-ink: var(--good-ink);
+}
+
+.check[data-tone="caution"] {
+  --c: var(--caution);
+  --c-ink: var(--ink);
+}
+
+.check[data-tone="out"] {
+  --c: var(--out);
+  --c-ink: var(--out-ink);
+}
+
+.check header {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--c) 15%, transparent);
+  color: var(--c-ink);
+}
+
+.check h2 {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--t-md);
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.check em {
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--c) 13%, transparent);
+  color: var(--c-ink);
+  font-size: var(--t-xs);
+  font-style: normal;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.action {
+  font-size: 1.1875rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.finding {
+  color: var(--ink-2);
+  font-size: var(--t-sm);
+  line-height: 1.45;
+}

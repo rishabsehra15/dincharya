@@ -1,0 +1,39 @@
+node_modules/
+dist/
+dist-sample/
+coverage/
+*.tsbuildinfo
+.DS_Store
+.wrangler/
+
+# Health data and anything made from it.
+data/
+*.db
+*.db-*
+*.sqlite*
+health-portal-*.json
+dincharya-*.json
+export-*.json
+seed-*.json
+*.csv
+*.pdf
+
+# Logins and settings of a real installation.
+.env*
+.dev.vars*
+client*.json
+token-*.json
+apps/worker/wrangler.jsonc
+wrangler.toml
+
+# Words that tools/public-safe.mjs must never find in a commit.
+.private-words
+
+# Notes and settings of editors and assistants.
+.vscode/
+.idea/
+.claude/
+.codex/
+.kiro/
+.impeccable/
+.vitest/

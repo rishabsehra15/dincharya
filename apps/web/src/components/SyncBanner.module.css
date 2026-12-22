@@ -1,0 +1,45 @@
+.banner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: var(--grid-gap);
+  padding: 14px 20px 14px 14px;
+}
+
+.banner p {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+
+.banner b {
+  font-weight: 650;
+}
+
+.banner span {
+  color: var(--ink-2);
+  font-size: var(--t-sm);
+}
+
+.banner strong {
+  font-family: var(--font-num);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+@property --p {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+.ring {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: conic-gradient(var(--s1) calc(var(--p) * 360deg), var(--tint-2) 0);
+  -webkit-mask: radial-gradient(circle at center, transparent 13px, #000 14px);
+  mask: radial-gradient(circle at center, transparent 13px, #000 14px);
+  transition: --p 600ms ease;
+}

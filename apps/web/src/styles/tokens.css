@@ -1,0 +1,306 @@
+/*
+ * Dincharya's materials. A living backdrop (the air) lies under everything: clear, soft light with a
+ * little grain, that takes its colour from the day. Content sits on cards that let the air through; controls float above on glass.
+ */
+:root {
+  color-scheme: light;
+
+  /* The colour of every shadow and faint line, as three numbers. */
+  --dusk: 16 40 58;
+
+  /* ---------- the air: a base and three drifting colours, by the mood of the day ---------- */
+  --air: #f0f7fa;
+  --air-1: #bfe6f3;
+  --air-2: #d9eefb;
+  --air-3: #c5eee6;
+
+  /* ---------- surfaces ---------- */
+  --ground: #f0f7fa;
+  /* The solid stand-in of a card: for a stroke round a dot, or where nothing may shine through. */
+  --panel: #fbfdfe;
+  --card: rgba(255, 255, 255, 0.75);
+  --card-2: rgba(255, 255, 255, 0.57);
+  --well: rgb(var(--dusk) / 0.05);
+  --glass: rgba(249, 254, 255, 0.45);
+  --glass-solid: rgba(249, 253, 254, 0.95);
+  --sheet: rgba(245, 251, 253, 0.88);
+  --rim-hi: rgba(255, 255, 255, 0.95);
+  --rim-lo: rgba(255, 255, 255, 0.25);
+  --edge: rgb(var(--dusk) / 0.07);
+  --shadow-card: 0 1px 1px rgb(var(--dusk) / 0.03), 0 10px 30px -12px rgb(var(--dusk) / 0.14);
+  --shadow-float: 0 2px 6px rgb(var(--dusk) / 0.06), 0 16px 40px -10px rgb(var(--dusk) / 0.26);
+  --shadow-pop: 0 24px 70px -12px rgb(var(--dusk) / 0.4);
+  --scrim: rgba(12, 32, 38, 0.26);
+
+  /* ---------- ink ---------- */
+  --ink: #0c1a22;
+  --ink-2: #43545e;
+  --ink-3: #586873;
+  --rule: rgb(var(--dusk) / 0.12);
+  --rule-soft: rgb(var(--dusk) / 0.075);
+  --hairline: rgb(var(--dusk) / 0.1);
+  --on-ink: #ffffff;
+  --ink-press: #23394a;
+  --tint: rgb(var(--dusk) / 0.055);
+  --tint-2: rgb(var(--dusk) / 0.1);
+  --sunk: rgb(var(--dusk) / 0.03);
+  --sheen: rgba(255, 255, 255, 0.85);
+  --raised: #ffffff;
+  --shade: rgb(var(--dusk) / 0.07);
+  --shade-soft: rgb(var(--dusk) / 0.045);
+  --select: #bde3f4;
+  --focus: #0b6fb3;
+  --scroll: #a9bcc6;
+
+  /* ---------- what a colour says ---------- */
+  /* Green: the person's own range, and a target that was met. */
+  --band: rgba(20, 160, 120, 0.15);
+  --band-edge: #1f9372;
+  --good-ink: #0b6a4d;
+  --good-tint: rgba(20, 160, 120, 0.15);
+  --good-edge: transparent;
+  /* Orange: outside the range or target, and nothing else. */
+  --in: var(--ink);
+  --out: #e2620e;
+  --out-ink: #a93f06;
+  --out-tint: rgba(240, 110, 20, 0.14);
+  --out-edge: transparent;
+  --caution: #a4560f;
+  --caution-tint: rgba(236, 128, 48, 0.15);
+  /* Red: a rest the body asks for, and what failed. */
+  --alert: #dc3545;
+  --alert-ink: #b01f33;
+  --alert-tint: rgba(228, 50, 75, 0.12);
+  --alert-edge: transparent;
+  --column: rgb(var(--dusk) / 0.035);
+  --column-on: rgb(var(--dusk) / 0.07);
+
+  /* ---------- series, people, zones ---------- */
+  --s1: #0f82ad;
+  --s2: #12966f;
+  --s3: #3a6fb0;
+  --s-mute: #778a95;
+  --s2-soft: #9fdcc8;
+  --gap: #c6d4dc;
+  --p1: #2476f2;
+  --p2: #d6539a;
+  --p3: #009a74;
+  --p4: #56637a;
+  --p1-ink: #1766dd;
+  --p2-ink: #b83a80;
+  --p3-ink: #007558;
+  --p4-ink: #4c586d;
+  --sleep-1: #7fb2dd;
+  --sleep-2: #275f9c;
+  /* What grows towards a goal: from pale to deep. */
+  --grow-1: #8fdcf0;
+  --grow-2: #33b1cf;
+  --grow-3: #0f82ad;
+  --grow: var(--grow-1), var(--grow-2) 55%, var(--grow-3);
+  /* The score of a steady day: from the surface of the liquid to its depth, and what is written in it. */
+  --steady-1: #8fdcf2;
+  --steady-2: #1f97c6;
+  --steady-3: #0b5a86;
+  --steady-ink: #ffffff;
+  --z1: #cbe6f2;
+  --z2: #93cbe3;
+  --z3: #4fa6cb;
+  --z4: #1a7ba6;
+  --z5: #0a4a6d;
+
+  /* ---------- type ---------- */
+  --font:
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", "Geist Variable", "Geist", system-ui, "Segoe UI",
+    Roboto, sans-serif;
+  --font-num: ui-rounded, "SF Pro Rounded", var(--font);
+  --t-xs: 0.75rem;
+  --t-sm: 0.8125rem;
+  --t-md: 0.9375rem;
+  --t-base: 1rem;
+  --t-lg: 1.1875rem;
+  --t-xl: 1.375rem;
+  --t-2xl: 1.875rem;
+  --t-title: 2.125rem;
+  --t-score: 4.5rem;
+
+  /* ---------- space and shape ---------- */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  /* Corners are concentric: a card's corner less its padding is the corner of what lies in it. */
+  --radius: 14px;
+  --group-radius: 26px;
+  --group-pad: 18px;
+  --group-border: 0 solid transparent;
+  --page-x: 14px;
+  --grid-gap: 12px;
+
+  --tap: 44px;
+  --field-h: 46px;
+  --field-font: 1rem;
+  --tap-pad: 13px;
+  --bar-h: 56px;
+  --tabs-h: 78px;
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* A little past its end and back: what floats has some mass. */
+  --spring: linear(0, 0.24 9%, 0.62 20%, 0.9 32%, 1.03 45%, 1.05 54%, 1.02 70%, 1);
+}
+
+:root[data-mood="go"] {
+  --air-1: #bce5f5;
+  --air-2: #d3f0f0;
+  --air-3: #bdeedd;
+}
+
+:root[data-mood="easy"] {
+  --air-1: #ffdcc0;
+  --air-2: #f8e9dd;
+  --air-3: #d9edf6;
+}
+
+:root[data-mood="rest"] {
+  --air-1: #ffc9c4;
+  --air-2: #f7dfe0;
+  --air-3: #dcebf5;
+}
+
+/* From here up the app has a sidebar and room for a pointer. */
+@media (min-width: 900px) {
+  :root {
+    --t-md: 0.9rem;
+    --t-title: 2.5rem;
+    --t-score: 5.5rem;
+    --group-radius: 28px;
+    --group-pad: 24px;
+    --page-x: 28px;
+    --grid-gap: 16px;
+    --tap: 36px;
+    --field-h: 40px;
+    --field-font: inherit;
+    --tap-pad: 0px;
+  }
+}
+
+@media (min-width: 900px) and (pointer: coarse) {
+  :root {
+    --tap: 44px;
+    --field-h: 46px;
+    --field-font: 1rem;
+    --tap-pad: 13px;
+  }
+}
+
+/*
+ * The same room at night. Every colour keeps its meaning; orange stays the brightest mark, so what
+ * is out of range is still seen first, and a harder zone is lighter.
+ */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --dusk: 0 0 0;
+    --air: #050b10;
+    --air-1: #0d3c5a;
+    --air-2: #113a4e;
+    --air-3: #0b4742;
+
+    --ground: #050b10;
+    --panel: #131e27;
+    --card: rgba(24, 37, 48, 0.62);
+    --card-2: rgba(24, 37, 48, 0.45);
+    --well: rgba(255, 255, 255, 0.055);
+    --glass: rgba(30, 46, 59, 0.44);
+    --glass-solid: rgba(20, 31, 40, 0.96);
+    --sheet: rgba(18, 29, 38, 0.88);
+    --rim-hi: rgba(255, 255, 255, 0.34);
+    --rim-lo: rgba(255, 255, 255, 0.06);
+    --edge: rgba(0, 0, 0, 0.35);
+    --shadow-card: 0 1px 1px rgba(0, 0, 0, 0.2), 0 16px 36px -14px rgba(0, 0, 0, 0.6);
+    --shadow-float: 0 2px 8px rgba(0, 0, 0, 0.3), 0 20px 48px -10px rgba(0, 0, 0, 0.7);
+    --shadow-pop: 0 30px 80px -10px rgba(0, 0, 0, 0.8);
+    --scrim: rgba(2, 6, 10, 0.55);
+
+    --ink: #eff6fa;
+    --ink-2: #b9c8d2;
+    --ink-3: #9eaeb9;
+    --rule: rgba(255, 255, 255, 0.14);
+    --rule-soft: rgba(255, 255, 255, 0.075);
+    --hairline: rgba(255, 255, 255, 0.1);
+    --on-ink: #0b151c;
+    --ink-press: #cfdee8;
+    --tint: rgba(255, 255, 255, 0.07);
+    --tint-2: rgba(255, 255, 255, 0.13);
+    --sunk: rgba(255, 255, 255, 0.03);
+    --sheen: rgba(255, 255, 255, 0.12);
+    --raised: rgba(255, 255, 255, 0.2);
+    --shade: rgba(255, 255, 255, 0.08);
+    --shade-soft: rgba(255, 255, 255, 0.05);
+    --select: #174f6e;
+    --focus: #7fd0f7;
+    --scroll: #435561;
+
+    --band: rgba(60, 205, 160, 0.17);
+    --band-edge: #3fae8a;
+    --good-ink: #73dfb8;
+    --good-tint: rgba(60, 205, 160, 0.17);
+    --out: #ff8a3d;
+    --out-ink: #ffb07a;
+    --out-tint: rgba(255, 138, 61, 0.18);
+    --caution: #f0a468;
+    --caution-tint: rgba(240, 150, 80, 0.18);
+    --alert: #ff6b75;
+    --alert-ink: #ff9ea4;
+    --alert-tint: rgba(255, 90, 105, 0.18);
+    --column: rgba(255, 255, 255, 0.03);
+    --column-on: rgba(255, 255, 255, 0.075);
+
+    --s1: #4bb9e8;
+    --s2: #43d0a0;
+    --s3: #86b4f0;
+    --s-mute: #899aa5;
+    --s2-soft: #1f7862;
+    --gap: #445663;
+    --p1: #5aa2ff;
+    --p2: #f58cc3;
+    --p3: #34d3a0;
+    --p4: #a9b5c8;
+    --p1-ink: #8fc0ff;
+    --p2-ink: #f7a5d0;
+    --p3-ink: #6fe0b4;
+    --p4-ink: #bcc6d6;
+    --sleep-1: #a8d0f2;
+    --sleep-2: #4187cc;
+    --grow-1: #a8e6f8;
+    --grow-2: #58c5e6;
+    --grow-3: #2fa2d2;
+    --z1: #164259;
+    --z2: #1f6488;
+    --z3: #3391bd;
+    --z4: #72c5e8;
+    --z5: #c5eafb;
+  }
+
+  :root[data-mood="go"] {
+    --air-1: #0d4a4f;
+    --air-2: #124224;
+    --air-3: #0b4a3c;
+  }
+
+  :root[data-mood="easy"] {
+    --air-1: #5a3416;
+    --air-2: #35302a;
+    --air-3: #10384c;
+  }
+
+  :root[data-mood="rest"] {
+    --air-1: #5e2028;
+    --air-2: #40262e;
+    --air-3: #133347;
+  }
+}

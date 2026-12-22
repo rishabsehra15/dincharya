@@ -1,0 +1,448 @@
+/* The phone app: everything that controls floats on glass, the screen scrolls under it. */
+
+.app {
+  min-height: 100dvh;
+}
+
+.bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: calc(var(--safe-t) + 8px) var(--page-x) 8px;
+  view-transition-name: app-bar;
+  pointer-events: none;
+}
+
+.bar > * {
+  pointer-events: auto;
+}
+
+/* What scrolls away under the bar fades out, so that no text runs behind the glass at the top. */
+.bar::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -14px;
+  z-index: -1;
+  background: linear-gradient(var(--air) 35%, transparent);
+  opacity: 0;
+  transition: opacity 220ms ease;
+  pointer-events: none;
+}
+
+.bar[data-scrolled]::before {
+  opacity: 0.85;
+}
+
+.barLeft {
+  grid-column: 1;
+}
+
+.barRight {
+  grid-column: 3;
+}
+
+.barTitle {
+  grid-column: 2;
+  overflow: hidden;
+  font-size: 1.0625rem;
+  font-weight: 650;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 200ms ease,
+    transform 260ms var(--ease);
+}
+
+.bar[data-scrolled] .barTitle {
+  opacity: 1;
+  transform: none;
+}
+
+.day,
+.pair,
+.back,
+.who {
+  display: inline-flex;
+  align-items: center;
+  height: 46px;
+  border: 0;
+  border-radius: 23px;
+  color: var(--ink);
+}
+
+.back {
+  gap: 2px;
+  padding: 0 16px 0 9px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.day {
+  padding: 0 1px;
+}
+
+.iconBtn {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink);
+}
+
+.iconBtn:disabled {
+  color: var(--gap);
+}
+
+.iconBtn:active:not(:disabled),
+.who:active,
+.back:active {
+  transform: scale(0.94);
+}
+
+.date {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.date b {
+  font-weight: 700;
+}
+
+.date b + span {
+  color: var(--ink-2);
+  font-weight: 500;
+}
+
+.pill {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  align-items: center;
+  height: var(--tap);
+  margin-right: 5px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.pill span {
+  display: grid;
+  align-items: center;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 16px;
+  background: var(--ink);
+  color: var(--on-ink);
+  font-size: var(--t-sm);
+  font-weight: 650;
+}
+
+.who {
+  justify-content: center;
+  width: 46px;
+  padding: 0;
+}
+
+.pair {
+  padding: 0 1px;
+}
+
+.pair .who {
+  width: var(--tap);
+  background: none;
+}
+
+.avatar {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--person);
+  color: var(--on-ink);
+  font-family: var(--font-num);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1;
+  transition:
+    background 220ms ease,
+    transform 300ms var(--spring);
+}
+
+/* Two people: the one on screen is filled, the other is an outline, one tap away. */
+.pair .who[aria-pressed="false"] .avatar {
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--person);
+  color: var(--ink-2);
+  transform: scale(0.86);
+}
+
+/* On the page of both the two faces move together. */
+.pair .who {
+  transition: margin 300ms var(--spring);
+}
+
+.pair[data-both] .who + .who {
+  margin-left: -9px;
+}
+
+.pair[data-both] .who + .who .avatar {
+  box-shadow: 0 0 0 2.5px var(--glass-solid);
+}
+
+.avatar[data-size="small"] {
+  width: 30px;
+  height: 30px;
+  font-size: 0.8125rem;
+}
+
+.main {
+  padding: calc(var(--bar-h) + var(--safe-t) + 8px) var(--page-x) calc(var(--tabs-h) + var(--safe-b) + 32px);
+}
+
+/* ---------- the tab bar: a capsule that floats, with a lozenge that slides ---------- */
+
+.tabs {
+  --pad: 5px;
+  position: fixed;
+  left: 50%;
+  bottom: calc(max(var(--safe-b), 14px) - 2px);
+  z-index: 20;
+  display: grid;
+  grid-template-columns: repeat(var(--n), 1fr);
+  width: min(calc(100% - 2 * var(--page-x)), 430px);
+  height: 64px;
+  padding: var(--pad);
+  border-radius: 32px;
+  transform: translateX(-50%);
+  transition:
+    width 420ms var(--spring),
+    height 420ms var(--spring);
+  view-transition-name: app-tabs;
+}
+
+.tabs[data-small] {
+  width: min(calc(100% - 104px), 320px);
+  height: 52px;
+}
+
+.lozenge {
+  position: absolute;
+  top: var(--pad);
+  bottom: var(--pad);
+  left: var(--pad);
+  width: calc((100% - 2 * var(--pad)) / var(--n));
+  border-radius: 27px;
+  background: var(--tint-2);
+  box-shadow: inset 0 0 0 0.5px var(--rim-lo);
+  transform: translateX(calc(100% * var(--at)));
+  transition: transform 460ms var(--spring);
+}
+
+.tabs[data-waiting] .tab,
+.tabs[data-waiting] .lozenge {
+  visibility: hidden;
+}
+
+.tab {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 0;
+  min-height: 44px;
+  border-radius: 27px;
+  color: var(--ink-2);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.tab span {
+  max-height: 1.2em;
+  line-height: 1.2;
+  transition:
+    max-height 260ms var(--ease),
+    opacity 160ms ease;
+}
+
+.tabs[data-small] .tab {
+  gap: 0;
+}
+
+.tabs[data-small] .tab span {
+  max-height: 0;
+  opacity: 0;
+}
+
+.tab[aria-current="page"] {
+  color: var(--ink);
+}
+
+.tab[aria-current="page"] svg {
+  color: var(--s1);
+}
+
+.tab:active svg {
+  transform: scale(0.88);
+}
+
+/* ---------- grouped rows, on More and in a sheet ---------- */
+
+.list {
+  overflow: hidden;
+  background: var(--card);
+  border-radius: var(--group-radius);
+  box-shadow:
+    0 0 0 0.5px var(--edge),
+    var(--shadow-card);
+}
+
+.list + .list {
+  margin-top: var(--grid-gap);
+}
+
+.list li + li {
+  border-top: 0.5px solid var(--hairline);
+}
+
+.list a,
+.list button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 56px;
+  padding: 8px 18px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  text-align: left;
+  text-decoration: none;
+}
+
+.list a:active,
+.list button:active {
+  background: var(--tint);
+}
+
+.list svg {
+  flex: none;
+  color: var(--ink-3);
+}
+
+.listText {
+  flex: 1;
+  min-width: 0;
+}
+
+.listText small {
+  display: block;
+  color: var(--ink-3);
+  font-size: var(--t-sm);
+}
+
+/* The narrowest phones have no room for the way back to today beside two people. */
+@media (max-width: 369.98px) {
+  .day .pill {
+    display: none;
+  }
+}
+
+/* ---------- More: a tile a page ---------- */
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--grid-gap);
+}
+
+.tiles a {
+  display: grid;
+  align-content: start;
+  gap: 1px;
+  height: 100%;
+  padding: 16px 16px 18px;
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform 300ms var(--spring);
+}
+
+.tiles a:active,
+.sync:active {
+  transform: scale(0.97);
+}
+
+.tiles li:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.tiles a > span,
+.sync > span {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 12px;
+  border-radius: 15px;
+  background: color-mix(in srgb, var(--s1) 13%, transparent);
+  color: var(--good-ink);
+}
+
+.tiles b,
+.sync b {
+  font-size: 1.0625rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.tiles small,
+.sync small {
+  color: var(--ink-3);
+  font-size: var(--t-sm);
+}
+
+.sync {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 12px 18px 12px 14px;
+  border: 0;
+  color: var(--ink);
+  text-align: left;
+  text-decoration: none;
+  transition: transform 300ms var(--spring);
+}
+
+.sync > span {
+  margin-bottom: 0;
+}
+
+.sync b {
+  flex: 1;
+}

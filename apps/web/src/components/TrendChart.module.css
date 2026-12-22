@@ -1,0 +1,205 @@
+.fig {
+  display: grid;
+  /* One column that may shrink: a wide table inside scrolls in its own box and does not widen the page. */
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 10px;
+  min-width: 0;
+  padding: var(--group-pad);
+}
+
+.fig[data-bare] {
+  padding: 0;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1) var(--s-4);
+  font-size: var(--t-xs);
+  color: var(--ink-2);
+}
+
+.legend li,
+.tipRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend i,
+.tipRow i {
+  flex: none;
+  width: 14px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--c);
+}
+
+.legend i[data-kind="dots"],
+.tipRow i[data-kind="dots"] {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.legend i[data-tone="ring"],
+.tipRow i[data-tone="ring"] {
+  border: 2px solid var(--c);
+  background: transparent;
+}
+
+.legend i[data-kind="ref"] {
+  height: 1px;
+  background: var(--ink-2);
+}
+
+.legend i[data-kind="bars"],
+.tipRow i[data-kind="bars"] {
+  width: 10px;
+  height: 10px;
+  border-radius: 4px;
+}
+
+.legend i[data-kind="band"],
+.tipRow i[data-kind="band"] {
+  width: 14px;
+  height: 9px;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px var(--band-edge);
+}
+
+.plotWrap {
+  position: relative;
+  min-width: 0;
+}
+
+.svg {
+  animation: reveal 700ms var(--ease);
+  display: block;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+
+.tick,
+.axisUnit,
+.axisNote,
+.keys {
+  font-size: 11.5px;
+  fill: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Shown only while the chart has keyboard focus: a step darker than the axis text. */
+.keys {
+  fill: var(--ink-2);
+}
+
+.refLabel {
+  font-size: 11.5px;
+  font-weight: 600;
+  fill: var(--ink-2);
+  paint-order: stroke;
+  stroke: var(--panel);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+.endLabel {
+  font-size: 12px;
+  font-weight: 700;
+  fill: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.empty {
+  display: grid;
+  place-items: center;
+  color: var(--ink-3);
+  font-size: var(--t-sm);
+}
+
+.tip {
+  position: absolute;
+  top: 6px;
+  z-index: 3;
+  width: var(--tip-w, 188px);
+  padding: var(--s-2) var(--s-3);
+  background: var(--glass-solid);
+  border-radius: 16px;
+  box-shadow:
+    0 0 0 0.5px var(--edge),
+    var(--shadow-pop);
+  font-size: var(--t-xs);
+  pointer-events: none;
+}
+
+.tipDate {
+  margin-bottom: 4px;
+  font-weight: 650;
+  color: var(--ink-2);
+}
+
+.tipRow {
+  display: flex;
+  line-height: 1.6;
+}
+
+.tipRow b {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.tipRow span {
+  color: var(--ink-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.note {
+  max-width: 75ch;
+  font-size: var(--t-sm);
+  color: var(--ink-2);
+  line-height: 1.45;
+}
+
+/* ---------- the numbers of a picture, in a sheet ---------- */
+
+.scroll {
+  overflow-x: auto;
+}
+
+.scroll table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--t-sm);
+}
+
+.scroll th,
+.scroll td {
+  padding: 10px var(--s-3);
+  text-align: right;
+  white-space: nowrap;
+  border-bottom: 0.5px solid var(--hairline);
+}
+
+.scroll th:first-child {
+  padding-left: 0;
+  text-align: left;
+}
+
+.scroll thead th {
+  color: var(--ink-2);
+  font-weight: 600;
+}
+
+/* The drawing is uncovered from the left, as it was written. */
+@keyframes reveal {
+  from {
+    clip-path: inset(-20px 100% -20px 0);
+  }
+  to {
+    clip-path: inset(-20px -20px -20px 0);
+  }
+}

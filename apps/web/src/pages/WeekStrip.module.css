@@ -1,0 +1,161 @@
+.week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.week li {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 3px;
+  min-width: 0;
+  padding: 10px 2px 12px;
+  border-radius: 20px;
+  font-size: var(--t-xs);
+  text-align: center;
+}
+
+.week li[data-today] {
+  background: var(--raised);
+  box-shadow: 0 8px 22px -10px rgb(var(--dusk) / 0.4);
+}
+
+.week b {
+  color: var(--ink-3);
+  font-weight: 600;
+}
+
+.week b span {
+  display: block;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.badge {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(42px, 100%);
+  aspect-ratio: 1;
+  margin: 5px 0 3px;
+  border-radius: 50%;
+  background: var(--tint-2);
+  color: var(--ink-2);
+}
+
+li[data-status="done"] .badge {
+  background: linear-gradient(140deg, #6cc46a, #23813c);
+  color: #fff;
+}
+
+li[data-status="missed"] .badge {
+  background: none;
+  box-shadow: inset 0 0 0 2.5px var(--out);
+  color: var(--out-ink);
+}
+
+li[data-status="due"] .badge {
+  background: none;
+  box-shadow: inset 0 0 0 2.5px var(--ink);
+  color: var(--ink);
+}
+
+li[data-future] .badge {
+  background: var(--well);
+  color: var(--ink-3);
+}
+
+li[data-optional]:not([data-status="done"]) .badge {
+  background: none;
+  box-shadow: inset 0 0 0 1.5px var(--rule);
+}
+
+.badge i {
+  position: absolute;
+  right: -3px;
+  bottom: -2px;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--panel);
+  border-radius: 50%;
+  background: #23793b;
+  color: #fff;
+}
+
+li[data-status="missed"] .badge i {
+  background: var(--out);
+}
+
+.name {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+li[data-future] .name {
+  color: var(--ink-3);
+}
+
+.word {
+  color: var(--ink-2);
+  font-weight: 600;
+}
+
+li[data-status="missed"] .word {
+  color: var(--out-ink);
+}
+
+li[data-status="done"] .word {
+  color: var(--good-ink);
+}
+
+.extra {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 3px;
+}
+
+.extra > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 11px;
+  background: var(--well);
+  color: var(--ink-2);
+  font-weight: 650;
+}
+
+.extra small {
+  font-size: 11px;
+}
+
+@media (min-width: 900px) {
+  .week {
+    gap: 8px;
+  }
+
+  .week li {
+    padding: 14px 6px 16px;
+    font-size: var(--t-sm);
+  }
+
+  .week b span {
+    display: inline;
+  }
+
+  .badge {
+    width: 54px;
+    margin: 8px 0 5px;
+  }
+
+  .badge i {
+    right: -1px;
+    bottom: -1px;
+  }
+}

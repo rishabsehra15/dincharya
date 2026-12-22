@@ -1,0 +1,242 @@
+/* The time of the day by what it went on, then each hour as a bar on the usual range. */
+
+.sums {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.sums div {
+  --c: var(--s-mute);
+  padding: 10px 14px 11px;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--c) 14%, transparent);
+}
+
+.sums [data-state="asleep"] {
+  --c: var(--sleep-2);
+}
+
+.sums [data-state="brisk"],
+.sums [data-state="light"] {
+  --c: var(--s2);
+}
+
+.sums [data-state="training"] {
+  --c: var(--s1);
+}
+
+.sums dt {
+  color: var(--ink-2);
+  font-size: var(--t-xs);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.sums dd {
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.hours {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--t-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.hours thead th {
+  padding: 6px 0 8px;
+  color: var(--ink-3);
+  font-size: var(--t-xs);
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.hours thead th:nth-child(n + 3) {
+  padding-left: 14px;
+  text-align: right;
+}
+
+.hours tbody th {
+  width: 1%;
+  padding-right: 16px;
+  font-weight: 650;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.hours small {
+  display: block;
+  color: var(--ink-3);
+  font-size: var(--t-xs);
+  font-weight: 550;
+  line-height: 1.2;
+}
+
+.hours tr {
+  height: 34px;
+}
+
+.hours tr[data-tall] {
+  height: 48px;
+}
+
+.hours td {
+  padding-left: 14px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.hours td[data-out] {
+  color: var(--out-ink);
+  font-weight: 650;
+}
+
+.hours .plot {
+  position: relative;
+  min-width: 120px;
+  padding: 0;
+}
+
+.plot span {
+  position: relative;
+  display: block;
+  height: 22px;
+}
+
+.hours[data-many] .plot span {
+  height: 9px;
+  margin: 3px 0;
+}
+
+.plot i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+
+.usual {
+  border-radius: 7px;
+  background: var(--band);
+}
+
+/* A bar is never too thin to be seen. */
+.bar {
+  min-width: 7px;
+  margin-block: 6px;
+  border-radius: 5px;
+  background: var(--ink-3);
+}
+
+.hours[data-many] .bar {
+  margin-block: 0;
+}
+
+.bar[data-state="asleep"] {
+  background: linear-gradient(90deg, var(--sleep-1), var(--sleep-2));
+}
+
+.bar[data-state="light"],
+.bar[data-state="brisk"] {
+  background: var(--s2);
+}
+
+.bar[data-state="training"] {
+  background: var(--s1);
+}
+
+.bar[data-state="above"] {
+  background: var(--out);
+}
+
+.hours .steps {
+  position: relative;
+  min-width: 92px;
+}
+
+.steps i {
+  position: absolute;
+  top: 7px;
+  right: 0;
+  bottom: 7px;
+  max-width: calc(100% - 14px);
+  border-radius: 6px;
+  background: linear-gradient(
+    270deg,
+    color-mix(in srgb, var(--grow-2) 42%, transparent),
+    color-mix(in srgb, var(--grow-1) 26%, transparent)
+  );
+}
+
+.steps b {
+  position: relative;
+  padding-right: 7px;
+  font-weight: 600;
+}
+
+.key {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  color: var(--ink-3);
+  font-size: var(--t-xs);
+}
+
+.key i {
+  width: 22px;
+  height: 12px;
+  border-radius: 5px;
+  background: var(--band);
+}
+
+@media (min-width: 900px) {
+  .sums {
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    grid-template-columns: none;
+  }
+
+  .hours {
+    min-width: 600px;
+  }
+
+  .hours[data-many] .plot {
+    min-width: 220px;
+  }
+}
+
+@media (max-width: 899.98px) {
+  .hours .plot {
+    width: 34%;
+    min-width: 72px;
+  }
+
+  .hours[data-many] {
+    font-size: var(--t-xs);
+  }
+
+  .hours[data-many] .plot {
+    display: none;
+  }
+
+  .hours[data-many] thead th:nth-child(2) {
+    display: none;
+  }
+
+  .hours thead th:nth-child(n + 3) {
+    white-space: normal;
+  }
+
+  .hours td {
+    padding-left: 10px;
+  }
+
+  .hours .steps {
+    min-width: 62px;
+  }
+}

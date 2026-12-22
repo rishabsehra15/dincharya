@@ -1,0 +1,7 @@
+#!/bin/sh
+# Refuses a commit that holds health data, secrets or real addresses.
+set -e
+node tools/public-safe.mjs --staged
+if command -v gitleaks >/dev/null 2>&1; then
+  gitleaks git --pre-commit --staged --redact --no-banner
+fi

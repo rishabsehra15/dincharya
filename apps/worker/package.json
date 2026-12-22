@@ -1,0 +1,23 @@
+{
+  "name": "@dincharya/worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "wrangler dev --infer-origin-from-routes=false --var DEV_USER:dev@localhost --var OWNER_EMAILS:dev@localhost --var ORIGINS:http://localhost:8787"
+  },
+  "dependencies": {
+    "@dincharya/engine": "*",
+    "@dincharya/google-health": "*",
+    "@dincharya/portal": "*",
+    "@dincharya/store": "*",
+    "hono": "^4.13.23",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^9.6.0",
+    "better-sqlite3": "^13.2.0",
+    "wrangler": "^4.169.1"
+  }
+}

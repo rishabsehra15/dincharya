@@ -1,0 +1,22 @@
+name: A better study, or a better method
+description: Research that supports, corrects or contradicts a number
+body:
+  - type: input
+    id: number
+    attributes:
+      label: Which number?
+      placeholder: Sleep regularity
+    validations:
+      required: true
+  - type: input
+    id: paper
+    attributes:
+      label: The paper (PubMed address or DOI)
+    validations:
+      required: true
+  - type: textarea
+    id: finding
+    attributes:
+      label: What did it find, in how many people, and what should change here?
+    validations:
+      required: true

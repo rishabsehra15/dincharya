@@ -1,0 +1,94 @@
+/* The door: one pane, for a login that has no account yet. */
+.door {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: calc(20px + var(--safe-t)) 14px calc(28px + var(--safe-b));
+}
+
+.pane {
+  display: grid;
+  gap: 16px;
+  width: min(100%, 540px);
+  padding: 30px 26px 26px;
+  border-radius: 36px;
+}
+
+.door h1 {
+  font-size: 2rem;
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.intro {
+  color: var(--ink-2);
+  font-size: 1.0625rem;
+  line-height: 1.45;
+}
+
+.form {
+  display: grid;
+  gap: 18px;
+  margin-top: 6px;
+}
+
+.bad {
+  color: var(--alert-ink);
+  font-weight: 600;
+}
+
+.told {
+  margin-top: 10px;
+  padding: 18px;
+  border-radius: 26px;
+  background: var(--well);
+}
+
+.told h2 {
+  margin-bottom: 12px;
+  font-size: var(--t-base);
+  font-weight: 700;
+}
+
+.told ul {
+  display: grid;
+  gap: 14px;
+}
+
+.told li {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 12px;
+  color: var(--ink-2);
+  font-size: var(--t-sm);
+  line-height: 1.45;
+}
+
+.told span {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--s1) 13%, transparent);
+  color: var(--good-ink);
+}
+
+.told b {
+  display: block;
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.other {
+  color: var(--ink-3);
+  font-size: var(--t-sm);
+}
+
+.other a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}

@@ -1,0 +1,183 @@
+/* ---------- the way from the first weigh-in to the goal ---------- */
+
+.way {
+  display: grid;
+  gap: 8px;
+}
+
+.tube {
+  height: 34px;
+  padding: 4px;
+  border-radius: 17px;
+  background: var(--well);
+  box-shadow: inset 0 3px 8px rgb(var(--dusk) / 0.12);
+}
+
+.tube i {
+  position: relative;
+  display: block;
+  height: 100%;
+  border-radius: 13px;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.55), transparent 45%), linear-gradient(90deg, var(--s1), var(--s2));
+  animation: pour 1000ms var(--ease);
+}
+
+@keyframes pour {
+  from {
+    width: 0;
+  }
+}
+
+.way p {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: var(--t-sm);
+  font-weight: 650;
+}
+
+.way small {
+  color: var(--ink-3);
+  font-size: var(--t-xs);
+  font-weight: 550;
+}
+
+/* ---------- what the body is made of ---------- */
+
+.make {
+  --fat: var(--s2-soft);
+  display: flex;
+  gap: 3px;
+  height: 58px;
+}
+
+.make i {
+  min-width: 0;
+  border-radius: 10px;
+}
+
+.make i:first-child {
+  border-radius: 24px 10px 10px 24px;
+}
+
+.make i:last-child {
+  border-radius: 10px 24px 24px 10px;
+}
+
+.parts {
+  --fat: var(--s2-soft);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(138px, 1fr));
+  gap: 14px 18px;
+}
+
+.parts dt {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ink-2);
+  font-size: var(--t-xs);
+  font-weight: 600;
+}
+
+.parts dt i {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 5px;
+}
+
+.parts dd {
+  font-family: var(--font-num);
+  font-size: 1.1875rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.parts small {
+  display: block;
+  color: var(--ink-3);
+  font-family: var(--font);
+  font-size: var(--t-xs);
+  font-weight: 550;
+  letter-spacing: 0;
+}
+
+.parts small[data-real] {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+/* ---------- the plan as one line of time ---------- */
+
+.plan {
+  position: relative;
+  display: flex;
+  gap: 3px;
+  height: 16px;
+}
+
+.plan i {
+  min-width: 0;
+  border-radius: 8px;
+  background: var(--tint-2);
+}
+
+.plan i[data-state="done"] {
+  background: var(--s-mute);
+}
+
+.plan i[data-state="now"] {
+  background: linear-gradient(90deg, var(--s1), var(--s2));
+}
+
+.plan u {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 4px;
+  margin-left: -2px;
+  border-radius: 2px;
+  background: var(--ink);
+  box-shadow: 0 0 0 2.5px var(--panel);
+}
+
+.phases {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  gap: 10px;
+}
+
+.phases li {
+  display: grid;
+  gap: 1px;
+  padding: 12px 16px;
+  border-radius: 18px;
+  background: var(--well);
+}
+
+.phases li[data-state="now"] {
+  background: var(--raised);
+  box-shadow: 0 8px 22px -10px rgb(var(--dusk) / 0.4);
+}
+
+.phases li[data-state="done"] b {
+  color: var(--ink-3);
+}
+
+.phases b {
+  font-weight: 650;
+}
+
+.phases span {
+  color: var(--ink-3);
+  font-size: var(--t-sm);
+}
+
+/* A text link in a fact: 44 px to the touch, and every line stays where it was. */
+.tapLink {
+  display: block;
+  padding-block: var(--tap-pad);
+  margin-block: calc(-1 * var(--tap-pad));
+}

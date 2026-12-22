@@ -1,0 +1,82 @@
+.body {
+  display: grid;
+  gap: 18px;
+  color: var(--ink-2);
+  font-size: var(--t-base);
+  line-height: 1.5;
+}
+
+.what {
+  color: var(--ink);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.how {
+  display: grid;
+  gap: 8px;
+  counter-reset: step;
+}
+
+.how li {
+  position: relative;
+  padding-left: 34px;
+  counter-increment: step;
+}
+
+.how li::before {
+  content: counter(step);
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  background: var(--tint-2);
+  color: var(--ink);
+  font-size: var(--t-xs);
+  font-weight: 700;
+}
+
+.body h3 {
+  margin-bottom: 10px;
+  color: var(--ink);
+  font-size: var(--t-base);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.limits {
+  padding: 14px 16px;
+  border-radius: 20px;
+  background: var(--well);
+}
+
+.limits ul {
+  display: grid;
+  gap: 6px;
+}
+
+.studies {
+  display: grid;
+  gap: 10px;
+}
+
+.all {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 4px;
+  min-height: 44px;
+  color: var(--ink);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.wait {
+  padding: 24px 0;
+  color: var(--ink-3);
+}

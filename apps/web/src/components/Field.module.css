@@ -1,0 +1,401 @@
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 18px 14px;
+  align-items: start;
+}
+
+.field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 7px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.field > label,
+.field > legend {
+  padding: 0;
+  color: var(--ink-2);
+  font-size: var(--t-sm);
+  font-weight: 600;
+}
+
+.field > legend {
+  margin-bottom: 7px;
+}
+
+.hint {
+  color: var(--ink-3);
+  font-size: var(--t-sm);
+  line-height: 1.4;
+}
+
+.error {
+  color: var(--alert-ink);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+/* ---------- a number between minus and plus ---------- */
+
+.number,
+.text {
+  width: 100%;
+  min-width: 0;
+  height: 54px;
+  border: 0;
+  border-radius: 18px;
+  background: var(--well);
+  box-shadow: inset 0 0 0 1px transparent;
+  transition:
+    box-shadow 180ms ease,
+    background 180ms ease;
+}
+
+.number {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr) 46px;
+  align-items: center;
+  padding: 0 4px;
+}
+
+.number:focus-within,
+.text:focus-visible {
+  background: var(--panel);
+  box-shadow: inset 0 0 0 2px var(--focus);
+  outline: none;
+}
+
+.number[data-invalid],
+.text[aria-invalid="true"] {
+  box-shadow: inset 0 0 0 2px var(--alert);
+}
+
+.select {
+  position: relative;
+}
+
+.select select {
+  padding-right: 44px;
+  appearance: none;
+  text-overflow: ellipsis;
+}
+
+.select svg {
+  position: absolute;
+  top: 18px;
+  right: 16px;
+  color: var(--ink-2);
+  pointer-events: none;
+}
+
+.number button {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  border-radius: 15px;
+  background: none;
+  color: var(--ink-2);
+  transition:
+    background 150ms ease,
+    transform 260ms var(--spring);
+}
+
+.number button:hover {
+  background: var(--tint-2);
+  color: var(--ink);
+}
+
+.number button:active {
+  transform: scale(0.86);
+}
+
+.typed {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  color: var(--ink-3);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.typed input {
+  width: calc(var(--n) + 0.35em);
+  min-width: 1.5em;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-family: var(--font-num);
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  appearance: textfield;
+}
+
+.typed input:focus {
+  outline: none;
+}
+
+.typed input::-webkit-inner-spin-button,
+.typed input::-webkit-outer-spin-button {
+  margin: 0;
+  appearance: none;
+}
+
+.typed input::placeholder {
+  color: var(--ink-3);
+  font-family: var(--font);
+  font-size: var(--t-sm);
+  font-weight: 550;
+  letter-spacing: 0;
+  opacity: 1;
+}
+
+.text {
+  padding: 0 16px;
+  color: var(--ink);
+  font-size: var(--t-base);
+  font-weight: 550;
+}
+
+/* ---------- one of a few ---------- */
+
+.choice {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--of), minmax(0, 1fr));
+  padding: 4px;
+  border-radius: 18px;
+  background: var(--well);
+}
+
+/* The chosen part is one raised piece that slides from choice to choice. */
+.choice > i {
+  position: absolute;
+  inset-block: 4px;
+  left: 4px;
+  width: calc((100% - 8px) / var(--of));
+  border-radius: 14px;
+  background: var(--raised);
+  box-shadow: 0 3px 10px -3px rgb(var(--dusk) / 0.3);
+  transform: translateX(calc(100% * var(--at)));
+  transition: transform 360ms var(--spring);
+}
+
+.choice label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 0;
+  min-height: 46px;
+  padding: 0 8px;
+  border-radius: 14px;
+  color: var(--ink-2);
+  font-size: var(--t-sm);
+  font-weight: 650;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+}
+
+.choice label:has(:checked) {
+  color: var(--ink);
+}
+
+.choice label:has(:focus-visible) {
+  outline: 2.5px solid var(--focus);
+  outline-offset: 1px;
+}
+
+.choice input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.choice svg {
+  flex: none;
+}
+
+/* ---------- on or off ---------- */
+
+.switch {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 44px;
+  color: var(--ink-2);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.switch input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.switch i {
+  flex: none;
+  width: 50px;
+  height: 30px;
+  padding: 3px;
+  border-radius: 15px;
+  background: var(--tint-2);
+  transition: background 240ms ease;
+}
+
+.switch i::before {
+  content: "";
+  display: block;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 6px rgb(var(--dusk) / 0.3);
+  transition: transform 320ms var(--spring);
+}
+
+.switch input:checked + i {
+  background: var(--s2);
+}
+
+.switch input:checked + i::before {
+  transform: translateX(20px);
+}
+
+.switch input:focus-visible + i {
+  outline: 2.5px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ---------- save ---------- */
+
+.save {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 148px;
+  height: 50px;
+  padding: 0 26px;
+  border: 0;
+  border-radius: 25px;
+  background: var(--ink);
+  color: var(--on-ink);
+  font-size: var(--t-md);
+  font-weight: 650;
+  white-space: nowrap;
+  transition:
+    background 220ms ease,
+    transform 260ms var(--spring);
+}
+
+.save:hover:not(:disabled) {
+  background: var(--ink-press);
+}
+
+.save:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.save:disabled {
+  cursor: default;
+}
+
+.save:disabled:not([data-state="busy"]) {
+  background: var(--tint-2);
+  color: var(--ink-3);
+}
+
+.save[data-state="done"],
+.save[data-state="done"]:disabled {
+  background: #23793b;
+  color: #fff;
+  animation: confirm 620ms var(--ease);
+}
+
+.save[data-state="done"] svg {
+  stroke-dasharray: 26;
+  animation: draw 420ms 60ms var(--ease) backwards;
+}
+
+.save span {
+  animation: word 240ms var(--ease);
+}
+
+.spin {
+  width: 16px;
+  height: 16px;
+  border: 2.5px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 700ms linear infinite;
+}
+
+@keyframes confirm {
+  0% {
+    transform: scale(0.96);
+    box-shadow: 0 0 0 0 color-mix(in srgb, #4fb560 55%, transparent);
+  }
+  35% {
+    transform: scale(1.045);
+  }
+  100% {
+    transform: none;
+    box-shadow: 0 0 0 16px transparent;
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 26;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* The words change by scale and blur, not by a jump. */
+@keyframes word {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+    transform: scale(0.9);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

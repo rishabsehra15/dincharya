@@ -1,0 +1,16 @@
+{
+  "name": "@dincharya/portal",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@dincharya/engine": "*",
+    "@dincharya/google-health": "*",
+    "@dincharya/store": "*",
+    "hono": "^4.13.23",
+    "zod": "^4.6.7"
+  }
+}

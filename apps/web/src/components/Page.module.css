@@ -1,0 +1,261 @@
+/* A section page: its name, its answer in one sentence, then cards. */
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--grid-gap);
+}
+
+.header {
+  display: grid;
+  gap: 14px;
+  padding: 6px 6px 4px;
+}
+
+.header h1 {
+  font-size: var(--t-title);
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+
+.lead {
+  max-width: 60ch;
+  margin-top: 8px;
+  color: var(--ink-2);
+  font-size: 1.0625rem;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+/* ---------- facts: a small card each ---------- */
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--grid-gap);
+  align-content: start;
+}
+
+.fact {
+  display: grid;
+  align-content: start;
+  gap: 3px;
+  min-width: 0;
+  padding: 16px;
+}
+
+.fact dt {
+  display: flex;
+  align-items: center;
+  color: var(--ink-2);
+  font-size: var(--t-sm);
+  font-weight: 600;
+}
+
+.value {
+  font-family: var(--font-num);
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+
+.value[data-tone="out"] {
+  color: var(--out-ink);
+}
+
+.value[data-tone="good"] {
+  color: var(--good-ink);
+}
+
+.sub {
+  color: var(--ink-3);
+  font-size: var(--t-sm);
+  line-height: 1.35;
+}
+
+.pending {
+  color: var(--ink-3);
+  font-weight: 600;
+}
+
+/* ---------- a panel ---------- */
+
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 14px;
+  min-width: 0;
+  padding: var(--group-pad);
+}
+
+.panelHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+
+.panelHead h2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 8px;
+  min-width: 0;
+  font-size: var(--t-lg);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.panelHead small {
+  color: var(--ink-3);
+  font-size: var(--t-sm);
+  font-weight: 550;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+/* ---------- a range or a mode: a capsule with the chosen part raised in it ---------- */
+
+.range {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  padding: 3px;
+  border-radius: 25px;
+  background: var(--shade);
+}
+
+.range button {
+  height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 22px;
+  background: none;
+  color: var(--ink-2);
+  font-size: var(--t-sm);
+  font-weight: 650;
+  white-space: nowrap;
+  transition:
+    background 220ms var(--ease),
+    color 220ms var(--ease);
+}
+
+.range button:hover {
+  color: var(--ink);
+}
+
+.range button[aria-pressed="true"] {
+  background: var(--raised);
+  color: var(--ink);
+  box-shadow: 0 3px 10px -3px rgb(var(--dusk) / 0.3);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--grid-gap);
+  align-items: stretch;
+}
+
+.loading {
+  height: 420px;
+  border-radius: var(--group-radius);
+  background: linear-gradient(100deg, var(--card-2) 30%, var(--sheen) 50%, var(--card-2) 70%) 0 0 / 200% 100%;
+  animation: sheen 1.4s linear infinite;
+}
+
+@keyframes sheen {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.failed {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+  padding: 28px;
+  background: var(--card);
+  border-radius: var(--group-radius);
+  box-shadow: var(--shadow-card);
+}
+
+.failed h1 {
+  font-size: var(--t-xl);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.failed button {
+  min-height: 44px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 22px;
+  background: var(--ink);
+  color: var(--on-ink);
+  font-weight: 650;
+}
+
+.failed summary {
+  padding-block: var(--tap-pad);
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+/* On two columns a last fact without a neighbour takes the whole row. */
+@media (max-width: 899.98px) {
+  .fact:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 900px) {
+  .header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 4px 4px 8px;
+  }
+
+  .facts {
+    grid-template-columns: repeat(auto-fit, minmax(168px, 1fr));
+  }
+
+  .fact {
+    padding: 20px 22px;
+  }
+
+  .range button {
+    height: 38px;
+  }
+
+  .grid[data-cols="2"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grid[data-cols="3"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) and (pointer: coarse) {
+  .range button {
+    height: 44px;
+  }
+}
+
+@media (min-width: 900px) and (max-width: 1240px) {
+  .grid[data-cols="3"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading {
+    animation: none;
+  }
+}

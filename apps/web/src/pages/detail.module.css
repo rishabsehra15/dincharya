@@ -1,0 +1,186 @@
+/* Dincharya's number against a tracker's, an interval on a line through zero, folded lists, weeks. */
+
+/* ---------- Dincharya's number against a tracker's own ---------- */
+
+.versus {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  vertical-align: middle;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.vsStem {
+  height: 1px;
+  background: var(--s-mute);
+}
+
+.vsDot,
+.vsRing {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.vsDot {
+  background: var(--in);
+}
+
+/* The tracker's own number: an open grey ring, quieter than Dincharya's dot. */
+.vsRing {
+  border: 1.5px solid var(--s-mute);
+  background: var(--panel);
+}
+
+/* The marks in a row, as wide as the gap. */
+.vsMarks {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* The two are the same: the ring round the dot. */
+.vsMarks .vsDot[data-around] {
+  margin: 0 4px;
+  box-shadow:
+    0 0 0 2.5px var(--panel),
+    0 0 0 4px var(--s-mute);
+}
+
+.vsDevice {
+  color: var(--ink-2);
+  font-size: var(--t-xs);
+}
+
+.vsPortal {
+  font-weight: 650;
+}
+
+.vsKey {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1) var(--s-4);
+  color: var(--ink-2);
+  font-size: var(--t-xs);
+}
+
+.vsKey li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.keyDot,
+.keyRing {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.keyDot {
+  background: var(--in);
+}
+
+.keyRing {
+  border: 1.5px solid var(--s-mute);
+}
+
+/* ---------- a difference with its interval, on a line through zero ---------- */
+
+.whisker {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: 120px;
+  height: 18px;
+  vertical-align: middle;
+}
+
+.whisker i {
+  position: absolute;
+}
+
+/* Zero: the one mark every row of the list shares. */
+.whisker [data-part="zero"] {
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  margin-left: -0.5px;
+  background: var(--ink-3);
+}
+
+/* Grey while nothing is judged; ink for a result that held up. */
+.whisker [data-part="line"] {
+  top: 50%;
+  height: 2px;
+  margin-top: -1px;
+  border-radius: 1px;
+  background: var(--s-mute);
+}
+
+.whisker [data-part="dot"] {
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  border-radius: 50%;
+  background: var(--s-mute);
+  box-shadow: 0 0 0 1.5px var(--panel);
+}
+
+.whisker[data-held] [data-part="line"],
+.whisker[data-held] [data-part="dot"] {
+  background: var(--ink);
+}
+
+/* ---------- a folded list ---------- */
+
+.fold {
+  justify-self: center;
+  min-height: 44px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 22px;
+  background: var(--tint-2);
+  color: var(--ink);
+  font-size: var(--t-sm);
+  font-weight: 650;
+}
+
+.fold:hover {
+  background: var(--shade);
+}
+
+/* ---------- the weeks, one column each ---------- */
+
+/* One column that may shrink: the drawing inside is as wide as it was last measured, and must
+   not hold the figure open when the screen gets narrower. */
+.weeks {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  min-width: 0;
+}
+
+.weeksPlot {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.weeksPlot svg {
+  display: block;
+}
+
+.ring {
+  fill: var(--panel);
+  stroke: var(--ink-2);
+  stroke-width: 2px;
+}
+
+.tick {
+  fill: var(--ink-3);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}

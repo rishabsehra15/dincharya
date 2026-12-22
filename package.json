@@ -1,0 +1,38 @@
+{
+  "name": "dincharya",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": "^22.22.2 || >=24.15.0"
+  },
+  "scripts": {
+    "dev": "npm run dev -w @dincharya/server & npm run dev -w @dincharya/web",
+    "build": "npm run build -w @dincharya/web",
+    "start": "npm run start -w @dincharya/server",
+    "test": "vitest run",
+    "typecheck": "tsc -p packages/engine && tsc -p packages/google-health && tsc -p packages/store && tsc -p packages/portal && tsc -p packages/demo && tsc -p apps/server && tsc -p apps/worker && tsc -p apps/web",
+    "lint": "biome check .",
+    "format": "biome format --write .",
+    "check": "npm run typecheck && npm run lint && npm test",
+    "build:cloud": "npm run build -w @dincharya/worker",
+    "dev:cloud": "npm run build:cloud && npm run dev -w @dincharya/worker",
+    "coverage": "vitest run --coverage",
+    "demo": "npm run build && npm run demo -w @dincharya/server",
+    "sample": "npm run sample -w @dincharya/web"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.9",
+    "@types/node": "^22.20.7",
+    "@vitest/coverage-v8": "^5.1.2",
+    "jsdom": "^31.0.1",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "description": "A private, self-hosted view of your Google Health data, with every number explained",
+  "license": "MIT"
+}

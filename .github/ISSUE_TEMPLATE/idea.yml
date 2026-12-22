@@ -1,0 +1,14 @@
+name: An idea
+description: Something Dincharya should do
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What do you want to know or decide, and when?
+      description: The need, before the feature. PRODUCT.md says what Dincharya leaves out on purpose.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Is there research behind it?

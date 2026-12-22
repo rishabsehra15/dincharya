@@ -1,0 +1,88 @@
+.actions {
+  position: relative;
+  z-index: 0;
+  display: flex;
+  flex: none;
+  gap: 2px;
+  /* The round buttons are 44 px to the touch and 20 to the eye: they stand in the card's corner. */
+  margin: -10px -10px -10px auto;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  color: var(--ink);
+  font-size: var(--t-sm);
+  font-weight: 650;
+  white-space: nowrap;
+  transition:
+    background 180ms ease,
+    transform 300ms var(--spring);
+}
+
+.button:active {
+  transform: scale(0.94);
+}
+
+.button[data-kind="round"] {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink-3);
+}
+
+.button[data-kind="round"]:hover {
+  background: var(--tint);
+  color: var(--ink);
+}
+
+.button[data-kind="pill"],
+.button[data-kind="main"] {
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 22px;
+  background: var(--tint-2);
+}
+
+.button[data-kind="pill"]:hover {
+  background: var(--shade);
+}
+
+.button[data-kind="main"] {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+.button[data-kind="main"]:hover {
+  background: var(--ink-press);
+}
+
+/* How much research a number rests on: small to the eye, 44 px to the touch. */
+.button[data-kind="proof"] {
+  position: relative;
+  gap: 7px;
+  height: 44px;
+  padding: 0 14px;
+  background: none;
+  color: var(--ink-2);
+  font-size: var(--t-xs);
+}
+
+.button[data-kind="proof"]::before {
+  content: "";
+  position: absolute;
+  inset: 8px 2px;
+  z-index: -1;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--s1) 11%, transparent);
+  transition: background 180ms ease;
+}
+
+.button[data-kind="proof"]:hover::before {
+  background: color-mix(in srgb, var(--s1) 20%, transparent);
+}

@@ -1,0 +1,81 @@
+.air {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: var(--air);
+  contain: strict;
+}
+
+.air i {
+  position: absolute;
+  width: 90vmax;
+  height: 90vmax;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--light), transparent);
+  opacity: 0.9;
+  transition: --light 900ms ease;
+  will-change: transform;
+}
+
+.air i:nth-child(1) {
+  --light: var(--air-1);
+  top: -38vmax;
+  left: -22vmax;
+  animation: drift-1 46s ease-in-out infinite alternate;
+}
+
+.air i:nth-child(2) {
+  --light: var(--air-2);
+  top: -20vmax;
+  right: -40vmax;
+  animation: drift-2 58s ease-in-out infinite alternate;
+}
+
+.air i:nth-child(3) {
+  --light: var(--air-3);
+  bottom: -52vmax;
+  left: 2vmax;
+  animation: drift-3 64s ease-in-out infinite alternate;
+}
+
+/* A fine grain over the light, as of paper: it keeps the wide soft colours from looking flat. */
+.air::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .34 0 0 0 0 .1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.16;
+  mix-blend-mode: multiply;
+}
+
+@media (prefers-color-scheme: dark) {
+  .air::after {
+    opacity: 0.5;
+    mix-blend-mode: soft-light;
+  }
+}
+
+@keyframes drift-1 {
+  to {
+    transform: translate(14vmax, 9vmax) scale(1.12);
+  }
+}
+
+@keyframes drift-2 {
+  to {
+    transform: translate(-16vmax, 12vmax) scale(0.92);
+  }
+}
+
+@keyframes drift-3 {
+  to {
+    transform: translate(12vmax, -12vmax) scale(1.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce), (prefers-reduced-transparency: reduce) {
+  .air i {
+    animation: none;
+  }
+}

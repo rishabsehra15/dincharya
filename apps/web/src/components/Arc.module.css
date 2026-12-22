@@ -1,0 +1,77 @@
+/* The words of the marks stand outside the ring: it leaves them room at both sides. */
+.arc {
+  position: relative;
+  width: min(82%, 300px);
+  margin-inline: auto;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.svg path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-width: 24px;
+}
+
+.track {
+  stroke: var(--well);
+}
+
+.svg .band {
+  stroke: var(--band-edge);
+  opacity: 0.42;
+  stroke-linecap: butt;
+}
+
+.svg .fill {
+  stroke-dasharray: 1;
+  animation: fill 1100ms var(--ease);
+}
+
+@keyframes fill {
+  from {
+    stroke-dasharray: 0 1.2;
+  }
+}
+
+.mark {
+  stroke: var(--ink);
+  stroke-width: 2.5px;
+  stroke-linecap: round;
+}
+
+.text {
+  fill: var(--ink-2);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.knob {
+  fill: var(--ink);
+  stroke: var(--panel);
+  stroke-width: 5px;
+  filter: drop-shadow(0 3px 6px rgb(var(--dusk) / 0.3));
+}
+
+.knob[data-tone="out"] {
+  fill: var(--out);
+}
+
+.knob[data-tone="good"] {
+  fill: var(--good-ink);
+}
+
+.middle {
+  position: absolute;
+  inset: 24% 14% 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 2px;
+  text-align: center;
+}

@@ -1,0 +1,38 @@
+name: Something is wrong
+description: A page, a number or a sync that does not behave
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This page is public. Leave out health data, screenshots of real pages, addresses and tokens. For a security problem use "Report a vulnerability" instead.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps, with the demo (npm run demo) if you can
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where does it run?
+      options: [Demo, On my own machine, On Cloudflare]
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device, and the version (`git rev-parse --short HEAD`)
+      placeholder: Safari on an iPhone 15, 1a2b3c4
+  - type: checkboxes
+    id: safe
+    attributes:
+      label: Private data
+      options:
+        - label: There is no real health data, address or token in this report.
+          required: true

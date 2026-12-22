@@ -1,0 +1,128 @@
+.dial {
+  align-self: start;
+  position: relative;
+  width: min(100%, 300px);
+  margin-inline: auto;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.svg path,
+.svg circle,
+.svg line {
+  fill: none;
+}
+
+.ring {
+  stroke: var(--well);
+  stroke-width: 30px;
+}
+
+.tick {
+  stroke: var(--rule);
+  stroke-width: 1.5px;
+  stroke-linecap: round;
+}
+
+.tick[data-main="true"] {
+  stroke: var(--ink-3);
+}
+
+.hour {
+  fill: var(--ink-3);
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The target window: a thin green ring outside the night. */
+.target {
+  stroke: var(--band-edge);
+  stroke-width: 5px;
+  stroke-linecap: round;
+}
+
+.sleep {
+  stroke-width: 30px;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  animation: turn 900ms var(--ease);
+}
+
+@keyframes turn {
+  from {
+    stroke-dasharray: 0 1;
+  }
+}
+
+.awake {
+  stroke: var(--panel);
+  stroke-width: 30px;
+  opacity: 0.6;
+}
+
+.svg .end {
+  fill: #fff;
+  filter: drop-shadow(0 2px 4px rgb(var(--dusk) / 0.3));
+}
+
+.icon {
+  color: #1f6a83;
+}
+
+.handle {
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+}
+
+.handle:active {
+  cursor: grabbing;
+}
+
+.handle:focus-visible .end {
+  stroke: var(--focus);
+  stroke-width: 4px;
+}
+
+.middle {
+  position: absolute;
+  inset: 25%;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  text-align: center;
+  pointer-events: none;
+}
+
+.middle b {
+  font-family: var(--font-num);
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.middle small {
+  max-width: 15ch;
+  text-wrap: balance;
+  color: var(--ink-2);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.middle [data-tone="out"] {
+  color: var(--out-ink);
+}
+
+.middle [data-tone="good"] {
+  color: var(--good-ink);
+}

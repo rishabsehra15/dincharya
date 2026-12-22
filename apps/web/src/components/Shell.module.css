@@ -1,0 +1,283 @@
+/* The website: a glass sidebar floats at the left, the page scrolls beside it. */
+.app {
+  min-height: 100vh;
+}
+
+.side {
+  position: fixed;
+  inset: 16px auto 16px 16px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  width: 232px;
+  padding: 18px 12px 12px;
+  border-radius: 30px;
+  view-transition-name: app-bar;
+}
+
+.side > * {
+  position: relative;
+  z-index: 2;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 10px 4px;
+  font-size: var(--t-lg);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* ---------- the people ---------- */
+
+.personDot {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.person {
+  position: relative;
+}
+
+.owner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+  min-height: 42px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--well);
+  color: var(--ink);
+}
+
+.owner:hover {
+  background: var(--tint-2);
+}
+
+.name {
+  overflow: hidden;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.side > .name {
+  padding: 0 10px;
+  color: var(--ink-2);
+}
+
+.menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 30;
+  display: grid;
+  width: max-content;
+  min-width: 100%;
+  padding: 6px;
+  border-radius: 20px;
+  background: var(--glass-solid);
+  box-shadow:
+    0 0 0 0.5px var(--edge),
+    var(--shadow-pop);
+}
+
+.menu button,
+.menu a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  min-height: 40px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  color: var(--ink);
+  font-weight: 600;
+  text-align: left;
+  text-decoration: none;
+}
+
+.menu button:hover,
+.menu a:hover,
+.menu button[aria-checked="true"] {
+  background: var(--tint);
+}
+
+.menu button > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  white-space: nowrap;
+}
+
+.menu button svg {
+  flex: none;
+}
+
+.menu small {
+  color: var(--ink-3);
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.menu a.menuFoot {
+  color: var(--ink-2);
+}
+
+/* ---------- the sections ---------- */
+
+.nav {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.navLink {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 16px;
+  color: var(--ink-2);
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background 200ms var(--ease),
+    color 200ms var(--ease);
+}
+
+.navLink svg {
+  flex: none;
+  color: var(--ink-3);
+}
+
+.navLink:hover {
+  background: var(--tint);
+  color: var(--ink);
+}
+
+.navLink[aria-current="page"] {
+  background: var(--raised);
+  color: var(--ink);
+  box-shadow: 0 4px 14px -6px rgb(var(--dusk) / 0.3);
+}
+
+.navLink[aria-current="page"] svg {
+  color: var(--s1);
+}
+
+/* ---------- the foot: the sync, the way to anywhere, the settings ---------- */
+
+.foot {
+  display: grid;
+  gap: 4px;
+}
+
+.iconBtn:hover:not(:disabled),
+.iconBtn[aria-current="page"] {
+  background: var(--tint-2);
+  color: var(--ink);
+}
+
+.iconBtn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--well);
+  color: var(--ink-2);
+}
+
+.iconBtn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.iconBtn[data-failed] {
+  color: var(--alert-ink);
+}
+
+.syncMark {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--alert);
+}
+
+.sync {
+  display: grid;
+  grid-template-columns: 1fr 40px;
+  align-items: center;
+  gap: 6px;
+  padding-left: 12px;
+  color: var(--ink-3);
+  font-size: var(--t-xs);
+}
+
+.syncLink {
+  color: var(--ink);
+  font-weight: 650;
+  text-decoration-color: var(--caution);
+  text-decoration-thickness: 2px;
+}
+
+/* A tablet shows the website too: every control of the sidebar is 44 px there. */
+@media (pointer: coarse) {
+  .owner,
+  .menu button,
+  .menu a,
+  .navLink {
+    min-height: 44px;
+  }
+
+  .iconBtn {
+    height: 44px;
+  }
+
+  .iconBtn {
+    width: 44px;
+  }
+
+  .sync {
+    grid-template-columns: 1fr 44px;
+  }
+}
+
+.main {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 26px var(--page-x) var(--s-7) calc(232px + 16px + var(--page-x));
+}
+
+/* A small laptop: the sidebar gives its words to the page. A label stays as the link's name. */
+@media (max-width: 1120px) {
+  .side {
+    width: 200px;
+  }
+
+  .main {
+    padding-left: calc(200px + 16px + 20px);
+    padding-right: 20px;
+  }
+}

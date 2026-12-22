@@ -1,0 +1,421 @@
+/* The studies: how many there are, how good the evidence is, and each one. */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  padding: var(--group-pad);
+}
+
+.count {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.count > button {
+  margin: -10px -10px -10px auto;
+}
+
+.count h2 {
+  font-size: var(--t-lg);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.count b {
+  margin-right: 2px;
+  font-size: 3.25rem;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.picture {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  min-width: 0;
+}
+
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  color: var(--ink-2);
+  font-size: var(--t-xs);
+}
+
+.key span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.key i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.note {
+  order: 1;
+  color: var(--ink-3);
+  font-size: var(--t-xs);
+}
+
+.sky {
+  min-width: 0;
+}
+
+.sky svg {
+  display: block;
+  touch-action: pan-y;
+  cursor: crosshair;
+}
+
+.sky text {
+  fill: var(--ink-3);
+  font-size: 11px;
+  font-weight: 550;
+}
+
+.line {
+  stroke: var(--hairline);
+}
+
+.drop {
+  stroke: var(--ink-3);
+  stroke-dasharray: 2 4;
+}
+
+.sky circle {
+  stroke: var(--panel);
+  stroke-width: 1.5;
+  transition: r 260ms var(--spring);
+}
+
+.sky circle[data-w="3"] {
+  fill: var(--s1);
+}
+
+.sky circle[data-w="2"] {
+  fill: var(--s2);
+}
+
+.sky circle[data-w="1"] {
+  fill: var(--grow-1);
+}
+
+.sky circle[data-on] {
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+
+.key i[data-w="3"] {
+  background: var(--s1);
+}
+
+.key i[data-w="2"] {
+  background: var(--s2);
+}
+
+.key i[data-w="1"] {
+  background: var(--grow-1);
+}
+
+.read {
+  display: grid;
+  min-height: 236px;
+}
+
+/* ---------- grades ---------- */
+
+.grades {
+  display: grid;
+  gap: 12px;
+  padding-top: 14px;
+}
+
+.gradesHead {
+  padding: 0 6px;
+}
+
+.gradesHead h2 {
+  font-size: var(--t-xl);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.gradesHead p {
+  color: var(--ink-2);
+}
+
+.grades ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--grid-gap);
+}
+
+.grades button {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 2px 12px;
+  width: 100%;
+  min-height: 84px;
+  padding: 14px 16px;
+  border: 0;
+  color: var(--ink);
+  text-align: left;
+  transition: transform 300ms var(--spring);
+}
+
+.grades button:active {
+  transform: scale(0.97);
+}
+
+.grades button > :first-child {
+  transform: scale(1.5);
+  transform-origin: left center;
+  margin-right: 8px;
+}
+
+.grades b {
+  font-size: 1.75rem;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+
+.grades button > span:last-child {
+  grid-column: 1 / -1;
+  color: var(--ink-2);
+  font-size: var(--t-sm);
+  font-weight: 600;
+}
+
+.grades button[aria-pressed="true"] {
+  outline: 2px solid var(--s1);
+  outline-offset: -2px;
+}
+
+/* ---------- by number, by study ---------- */
+
+.view {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  margin-top: 14px;
+  padding: 3px;
+  border-radius: 25px;
+  background: var(--shade);
+}
+
+.view button {
+  height: 44px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 22px;
+  background: none;
+  color: var(--ink-2);
+  font-size: var(--t-sm);
+  font-weight: 650;
+}
+
+.view button[aria-pressed="true"] {
+  background: var(--raised);
+  color: var(--ink);
+  box-shadow: 0 3px 10px -3px rgb(var(--dusk) / 0.3);
+}
+
+.questions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--grid-gap);
+}
+
+.question {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: var(--group-pad);
+}
+
+.question ul {
+  display: grid;
+  margin-inline: -8px;
+}
+
+.question li + li {
+  border-top: 0.5px solid var(--hairline);
+}
+
+.question button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 58px;
+  padding: 8px;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  color: var(--ink);
+  text-align: left;
+}
+
+.question button:hover {
+  background: var(--tint);
+}
+
+.question button > span:nth-child(2) {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+
+.question button svg {
+  flex: none;
+  color: var(--ink-3);
+}
+
+.question b {
+  font-weight: 650;
+}
+
+.question small {
+  color: var(--ink-3);
+  font-size: var(--t-sm);
+}
+
+.mine {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: 44px;
+  margin-bottom: -10px;
+  color: var(--ink-2);
+  font-size: var(--t-sm);
+  font-weight: 650;
+}
+
+.all {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--grid-gap);
+}
+
+.filter {
+  display: flex;
+  gap: 8px;
+  margin-inline: calc(var(--page-x) * -1);
+  padding-inline: var(--page-x);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.filter button {
+  flex: none;
+  height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 22px;
+  background: var(--card);
+  color: var(--ink-2);
+  font-size: var(--t-sm);
+  font-weight: 650;
+}
+
+.filter small {
+  margin-left: 3px;
+  color: var(--ink-3);
+  font-size: var(--t-xs);
+}
+
+.filter button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+.filter button[aria-pressed="true"] small {
+  color: inherit;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+  gap: var(--grid-gap);
+}
+
+.cards > li {
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+}
+
+.kinds {
+  display: grid;
+}
+
+.kinds li {
+  display: grid;
+  gap: 2px;
+  padding: 12px 0;
+  border-bottom: 0.5px solid var(--hairline);
+}
+
+.kinds span {
+  color: var(--ink-2);
+  font-size: var(--t-sm);
+  line-height: 1.4;
+}
+
+@media (min-width: 900px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 14px 28px;
+  }
+
+  .count {
+    grid-column: 1 / -1;
+  }
+
+  .read {
+    align-content: center;
+  }
+
+  .grades ul {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .view {
+    justify-self: start;
+  }
+
+  .view button {
+    height: 38px;
+  }
+
+  /* Cards of any height in two columns, without gaps between them. */
+  .questions {
+    display: block;
+    columns: 2;
+    column-gap: var(--grid-gap);
+  }
+
+  .question {
+    margin-bottom: var(--grid-gap);
+    break-inside: avoid;
+  }
+
+  .filter {
+    flex-wrap: wrap;
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+}
+
+@media (pointer: coarse) {
+  .view button {
+    height: 44px;
+  }
+}

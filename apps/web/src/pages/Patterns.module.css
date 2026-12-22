@@ -1,0 +1,165 @@
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: var(--grid-gap);
+}
+
+.held {
+  display: grid;
+  align-content: space-between;
+  gap: 20px;
+  padding: 22px 24px 24px;
+}
+
+.held p {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.28;
+  text-wrap: pretty;
+}
+
+.held dl {
+  display: grid;
+  gap: 12px;
+}
+
+.held dt {
+  color: var(--ink-2);
+  font-size: var(--t-sm);
+  font-weight: 600;
+}
+
+.held dt small {
+  color: var(--ink-3);
+  font-weight: 550;
+}
+
+.held dd {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.held dd > i {
+  flex: 0 1 auto;
+  height: 22px;
+  border-radius: 11px;
+  background: var(--tint-2);
+}
+
+.held [data-first] dd > i {
+  background: linear-gradient(90deg, var(--grow));
+}
+
+.held dd b {
+  flex: none;
+  font-family: var(--font-num);
+  font-size: 1.0625rem;
+  white-space: nowrap;
+}
+
+.caveat {
+  padding: 0 8px;
+  color: var(--ink-2);
+  font-size: var(--t-sm);
+}
+
+/* ---------- every question ---------- */
+
+.rows {
+  display: grid;
+}
+
+.rows li {
+  display: grid;
+  gap: 8px 24px;
+  align-items: center;
+  padding: 14px 0;
+  border-top: 0.5px solid var(--hairline);
+}
+
+.rows li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.rows li:last-child {
+  padding-bottom: 0;
+}
+
+.rows b {
+  display: block;
+  font-weight: 650;
+}
+
+.rows small {
+  color: var(--ink-3);
+  font-size: var(--t-sm);
+}
+
+.effect {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  color: var(--ink-3);
+  font-size: var(--t-sm);
+}
+
+.held .effect {
+  color: var(--ink-2);
+}
+
+.sure {
+  color: var(--ink-2);
+  font-size: var(--t-sm);
+}
+
+.sure small {
+  display: block;
+  font-size: var(--t-xs);
+}
+
+/* ---------- questions that wait ---------- */
+
+.waits {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: 10px;
+}
+
+.waits li {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  padding: 14px 16px;
+  border-radius: 20px;
+  background: var(--well);
+}
+
+.waits b {
+  font-weight: 650;
+}
+
+.waits small,
+.waits span {
+  color: var(--ink-3);
+  font-size: var(--t-sm);
+}
+
+.waits i {
+  height: 8px;
+  margin: 9px 0 3px;
+  border-radius: 4px;
+  background:
+    linear-gradient(90deg, var(--grow)) 0 0 / calc(var(--v) * 100%) 100% no-repeat,
+    var(--tint-2);
+}
+
+@media (min-width: 900px) {
+  .rows li {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.5fr) minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,138 @@
+.pic,
+.bars {
+  position: relative;
+  height: var(--pic-h, 44px);
+}
+
+.band {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.band path {
+  fill: var(--band);
+}
+
+.line {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--s1);
+  stroke-width: 2.5px;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.dot {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: var(--ink);
+  opacity: 0.55;
+}
+
+.dot[data-quiet] {
+  background: var(--s-mute);
+}
+
+.dot[data-out] {
+  background: var(--out);
+  opacity: 1;
+}
+
+.dot[data-last] {
+  width: 11px;
+  height: 11px;
+  margin: -5.5px 0 0 -5.5px;
+  opacity: 1;
+  box-shadow: 0 0 0 3px var(--panel);
+}
+
+.dot[data-line] {
+  background: var(--s1);
+}
+
+.bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+}
+
+.bars i {
+  flex: 1;
+  border-radius: 4px;
+  background: var(--tint-2);
+}
+
+.bars i[data-met] {
+  background: linear-gradient(0deg, var(--grow));
+}
+
+.bars i:last-child:not([data-met]) {
+  background: var(--s-mute);
+}
+
+.bars u {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1.5px dotted var(--ink-3);
+  opacity: 0.6;
+}
+
+.week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  align-items: end;
+  justify-items: center;
+  height: var(--pic-h, 44px);
+}
+
+.week li {
+  display: grid;
+  justify-items: center;
+  align-content: space-between;
+  height: 100%;
+  color: var(--ink-3);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.week i {
+  width: 16px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--tint-2);
+}
+
+.week li[data-status="done"] i {
+  background: linear-gradient(0deg, var(--grow));
+}
+
+.week li[data-status="missed"] i {
+  background: none;
+  box-shadow: inset 0 0 0 2px var(--out);
+}
+
+.week li[data-status="due"] i {
+  background: none;
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+
+.week li[data-status="due"] {
+  color: var(--ink);
+}
+
+.week li[data-status="rest"] i {
+  height: 6px;
+  margin-top: 10px;
+  width: 6px;
+}

@@ -1,0 +1,42 @@
+{
+  // Copy this file to wrangler.jsonc (git-ignored) and fill in the values in capitals.
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  // The Worker's name also names its storage: a deployment that is renamed starts empty.
+  "name": "dincharya",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  // Dincharya has one address of its own, behind Cloudflare Access. On that address nothing else
+  // shares its browser origin, so no other page can reach its API.
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "dincharya.example.com", "custom_domain": true }],
+  // The web app, built by `npm run build:cloud`. The Worker runs first for every request, so no
+  // file is served without the login check; it then takes the file from these assets.
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": true
+  },
+  "durable_objects": {
+    "bindings": [
+      { "name": "PORTAL", "class_name": "PortalDO" },
+      { "name": "PERSON", "class_name": "PersonDO" }
+    ]
+  },
+  "exports": {
+    "PortalDO": { "type": "durable-object", "storage": "sqlite" },
+    "PersonDO": { "type": "durable-object", "storage": "sqlite" }
+  },
+  "vars": {
+    // YOUR-TEAM.cloudflareaccess.com
+    "ACCESS_TEAM_DOMAIN": "",
+    // The audience tag of the Access application. While it is empty every request is refused.
+    "ACCESS_AUD": "",
+    "ORIGINS": "https://dincharya.example.com",
+    "BASE_PATH": ""
+  },
+  // Query strings stay out of logs and traces: the OAuth redirect carries a code and a state there.
+  "observability": { "enabled": true, "redact_query_string": true }
+}

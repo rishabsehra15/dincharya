@@ -1,0 +1,106 @@
+.who {
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 22px;
+  background: var(--well);
+}
+
+.who button {
+  display: flex;
+  flex: 0 1 36px;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 6px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 18px;
+  background: none;
+  color: var(--ink);
+  font-size: var(--t-sm);
+  font-weight: 650;
+  white-space: nowrap;
+  transition:
+    flex-grow 420ms var(--ease),
+    background 260ms ease;
+}
+
+.who button:nth-child(2) {
+  min-width: 52px;
+}
+
+.who button:hover {
+  background: var(--tint);
+}
+
+.who button[aria-pressed="true"] {
+  flex-grow: 1;
+  background: var(--raised);
+  box-shadow: 0 3px 10px -3px rgb(var(--dusk) / 0.3);
+}
+
+/* The name is there only for the part that is chosen. */
+.who button > span:last-child {
+  max-width: 0;
+  overflow: hidden;
+  opacity: 0;
+  text-overflow: ellipsis;
+  transition:
+    max-width 420ms var(--ease),
+    margin 420ms var(--ease),
+    opacity 260ms ease;
+}
+
+.who button[aria-pressed="true"] > span:last-child {
+  max-width: 112px;
+  margin-left: 7px;
+  opacity: 1;
+}
+
+.face {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  color: var(--on-ink);
+  font-family: var(--font-num);
+  font-size: var(--t-xs);
+  font-style: normal;
+  font-weight: 700;
+  line-height: 1;
+  opacity: 0.62;
+  transition: opacity 260ms ease;
+}
+
+.who button:hover .face,
+.who button[aria-pressed="true"] .face {
+  opacity: 1;
+}
+
+.duo {
+  display: flex;
+  flex: none;
+}
+
+/* The second face lies over the first, with the switch's own ground cut out round it. */
+.duo .face + .face {
+  margin-left: -7px;
+  box-shadow: 0 0 0 2px var(--panel);
+}
+
+@media (pointer: coarse) {
+  .who button {
+    flex-basis: 44px;
+    min-width: 44px;
+    height: 44px;
+    border-radius: 22px;
+  }
+
+  .who {
+    border-radius: 26px;
+  }
+}

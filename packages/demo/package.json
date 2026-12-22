@@ -1,0 +1,14 @@
+{
+  "name": "@dincharya/demo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@dincharya/engine": "*",
+    "@dincharya/portal": "*",
+    "hono": "^4.13.23"
+  }
+}

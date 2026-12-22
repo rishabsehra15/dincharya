@@ -1,0 +1,252 @@
+/* The day as one line, with the words for the moment under the finger above it. */
+
+.trace {
+  display: grid;
+  gap: var(--s-2);
+  min-width: 0;
+}
+
+/* The words keep their height, so the line does not move while it is read. */
+.read {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--s-3);
+  min-height: 2.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.read[data-many] {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  min-height: 4.75rem;
+}
+
+.lead {
+  color: var(--ink-2);
+  font-size: var(--t-sm);
+  line-height: 1.4;
+}
+
+.lead b {
+  color: var(--ink);
+}
+
+.lead i,
+.now i {
+  display: inline-block;
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin-right: 6px;
+  border-radius: 50%;
+}
+
+.time {
+  font-family: var(--font-num);
+  font-size: var(--t-lg);
+  font-weight: 750;
+  letter-spacing: -0.01em;
+}
+
+.now {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 8px;
+}
+
+.now b {
+  font-family: var(--font-num);
+  font-size: var(--t-lg);
+  font-weight: 700;
+}
+
+.now b[data-out] {
+  color: var(--out-ink);
+}
+
+.now span {
+  color: var(--ink-2);
+  font-size: var(--t-sm);
+}
+
+/* A finger that moves sideways reads the line; one that moves up or down scrolls the page. */
+.plot {
+  position: relative;
+  min-width: 0;
+  border-radius: 6px;
+  cursor: crosshair;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.plot svg {
+  display: block;
+  overflow: visible;
+}
+
+.grid {
+  stroke: var(--rule-soft);
+  stroke-width: 1;
+}
+
+.tick {
+  fill: var(--ink-3);
+  font-size: 11px;
+}
+
+.band {
+  fill: var(--band);
+}
+
+.bandEdge {
+  fill: none;
+  stroke: var(--band-edge);
+  stroke-width: 1;
+  opacity: 0.55;
+}
+
+.line,
+.over {
+  fill: none;
+  stroke: inherit;
+  stroke-width: 1.75;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.drawn > g:not([style]) .line {
+  stroke: var(--ink);
+}
+
+.over {
+  stroke: var(--out);
+  stroke-width: 2.25;
+}
+
+/* The day is drawn from midnight on, once: the direction the line is read in. */
+.drawn {
+  animation: draw 700ms var(--ease);
+}
+
+@keyframes draw {
+  from {
+    clip-path: inset(-20px 100% -20px 0);
+  }
+  to {
+    clip-path: inset(-20px 0 -20px 0);
+  }
+}
+
+.cursor {
+  stroke: var(--ink);
+  stroke-width: 1;
+  opacity: 0.5;
+}
+
+.dot {
+  fill: var(--ink);
+  stroke: var(--panel);
+  stroke-width: 2;
+}
+
+.dot[data-out] {
+  fill: var(--out);
+}
+
+.state[data-state="asleep"] {
+  fill: var(--sleep-2);
+}
+
+.state[data-state="still"] {
+  fill: var(--gap);
+}
+
+.state[data-state="light"] {
+  fill: var(--s2-soft);
+}
+
+.state[data-state="brisk"] {
+  fill: var(--s2);
+}
+
+.state[data-state="training"] {
+  fill: var(--s3);
+}
+
+.hours {
+  display: flex;
+  justify-content: space-between;
+  color: var(--ink-3);
+  font-size: var(--t-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px var(--s-4);
+  color: var(--ink-2);
+  font-size: var(--t-xs);
+}
+
+.key li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.key i {
+  flex: none;
+  width: 12px;
+  height: 8px;
+  border-radius: 2px;
+}
+
+.key b {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.key i[data-state="unknown"] {
+  border: 1px dashed var(--ink-3);
+}
+
+.key .keyBand {
+  background: var(--band);
+  border: 1px solid var(--band-edge);
+}
+
+.key i[data-over] {
+  height: 3px;
+  background: var(--out);
+}
+
+.key i[data-state="asleep"] {
+  background: var(--sleep-2);
+}
+
+.key i[data-state="still"] {
+  background: var(--gap);
+}
+
+.key i[data-state="light"] {
+  background: var(--s2-soft);
+}
+
+.key i[data-state="brisk"] {
+  background: var(--s2);
+}
+
+.key i[data-state="training"] {
+  background: var(--s3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawn {
+    animation: none;
+  }
+}

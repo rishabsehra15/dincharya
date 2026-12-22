@@ -1,0 +1,147 @@
+/* Eight weeks of days as small vessels, each filled to its score. */
+.wrap {
+  min-width: 0;
+  margin-inline: calc(-1 * var(--page-x));
+}
+
+.strip {
+  position: relative;
+  display: flex;
+  min-height: 82px;
+  padding: 4px var(--page-x);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 22px calc(100% - 22px), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 22px calc(100% - 22px), transparent);
+}
+
+.strip::-webkit-scrollbar {
+  display: none;
+}
+
+.day {
+  display: grid;
+  grid-template-rows: 46px auto;
+  /* A finger's width: a phone shows a week. */
+  flex: 1 0 var(--tap);
+  justify-items: center;
+  gap: 5px;
+  padding: 7px 0 6px;
+  border-radius: 18px;
+  /* The numbers stand on the air itself, without a card under them. */
+  color: var(--ink-2);
+  font-size: var(--t-xs);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background 200ms ease;
+}
+
+/* A week starts with a little air, so that the eye can count weeks. */
+.day[data-week] {
+  margin-left: 8px;
+}
+
+.day:hover {
+  background: var(--tint);
+}
+
+.day:focus-visible {
+  outline-offset: -2px;
+}
+
+.col {
+  display: flex;
+  justify-content: center;
+  gap: 3px;
+  height: 100%;
+}
+
+/* One vessel: the well, and the liquid in it from the bottom. */
+.col i {
+  position: relative;
+  display: block;
+  width: 14px;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 7px;
+  background: var(--tint-2);
+  box-shadow: inset 0 0 0 0.5px var(--rim-lo);
+}
+
+.col i::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--full);
+  border-radius: 7px;
+  background: linear-gradient(var(--from, var(--steady-1)), var(--to, var(--steady-2)));
+  transition: height 500ms var(--ease);
+}
+
+/* Several people: a narrower vessel each. */
+.col i:not(:only-child) {
+  width: 9px;
+}
+
+.day[data-verdict="go"] .col i {
+  --from: #b4de86;
+  --to: #2f9143;
+}
+
+.day[data-verdict="easy"] .col i {
+  --from: #ffb373;
+  --to: #dd5a0c;
+}
+
+.day[data-verdict="rest"] .col i {
+  --from: #ff9d92;
+  --to: #dc3553;
+}
+
+.day[data-provisional] .col i {
+  --from: var(--gap);
+  --to: var(--s-mute);
+}
+
+.day[data-on] {
+  background: var(--raised);
+  color: var(--ink);
+  font-weight: 750;
+  box-shadow:
+    0 0 0 0.5px var(--edge),
+    var(--shadow-card);
+}
+
+/* The website has room for all eight weeks at once. */
+@media (min-width: 900px) and (pointer: fine) {
+  .wrap {
+    margin-inline: 0;
+  }
+
+  .strip {
+    padding-inline: 0;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .day {
+    flex: 1 1 0;
+    min-width: 17px;
+    font-size: 0.6875rem;
+  }
+
+  .day[data-week] {
+    margin-left: 5px;
+  }
+
+  .col i {
+    width: 11px;
+  }
+
+  .col i:not(:only-child) {
+    width: 7px;
+  }
+}
