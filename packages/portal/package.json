@@ -10,7 +10,7 @@
     "@dincharya/engine": "*",
     "@dincharya/google-health": "*",
     "@dincharya/store": "*",
-    "hono": "^4.13.23",
+    "hono": "^5.0.3",
     "zod": "^4.6.7"
   }
 }

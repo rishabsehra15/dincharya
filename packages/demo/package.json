@@ -9,6 +9,6 @@
   "dependencies": {
     "@dincharya/engine": "*",
     "@dincharya/portal": "*",
-    "hono": "^4.13.23"
+    "hono": "^5.0.3"
   }
 }
