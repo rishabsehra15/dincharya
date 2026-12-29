@@ -365,6 +365,18 @@ a.quiet {
   grid-column: 1 / -1;
 }
 
+/* The message for an invited person, to be selected by hand. */
+.message {
+  padding: 16px 18px;
+  border-radius: 22px;
+  background: var(--well);
+  font-size: var(--t-sm);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  user-select: all;
+}
+
 .face {
   display: grid;
   place-items: center;
@@ -382,6 +394,14 @@ a.quiet {
   align-items: center;
   justify-content: end;
   gap: 4px;
+}
+
+/* On a phone two buttons take a row of their own, so that a long address keeps its width. */
+@media (max-width: 560px) {
+  .acts:has(> :nth-child(2)) {
+    grid-column: 2 / -1;
+    justify-content: start;
+  }
 }
 
 .people b {
@@ -435,6 +455,12 @@ a.quiet {
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: end;
   gap: 10px;
+}
+
+@media (max-width: 560px) {
+  .inline {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* ---------- the file ---------- */

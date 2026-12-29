@@ -10,6 +10,8 @@ export interface DurableStorage extends DurableSqlStorage {
 
 export interface DurableState {
   storage: DurableStorage;
+  /** Lets work go on after the answer was given. */
+  waitUntil(work: Promise<unknown>): void;
 }
 
 export interface DurableStub {
@@ -47,6 +49,14 @@ export interface Env {
    * While it is empty nobody gets in.
    */
   OWNER_EMAILS?: string;
+  /**
+   * The Access policy that lets invited people through to the login (see door.ts): the Cloudflare
+   * account it belongs to, its id, and a token that may change policies, which is a secret.
+   * Without all three an invited address is added in Cloudflare by hand.
+   */
+  GUEST_POLICY_ACCOUNT?: string;
+  GUEST_POLICY_ID?: string;
+  GUEST_POLICY_TOKEN?: string;
   GOOGLE_CLIENT_ID?: string;
   GOOGLE_CLIENT_SECRET?: string;
   /**

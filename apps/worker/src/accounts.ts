@@ -43,6 +43,8 @@ export class Accounts {
     sql(
       "CREATE TABLE IF NOT EXISTS accounts(email TEXT PRIMARY KEY, household TEXT, invited_at INTEGER NOT NULL, joined_at INTEGER)",
     );
+    // Addresses that Cloudflare may still let through without an account here (see `atTheDoor`).
+    sql("CREATE TABLE IF NOT EXISTS loose(email TEXT PRIMARY KEY)");
   }
 
   of(email: string): Membership {
@@ -91,5 +93,31 @@ export class Accounts {
   /** Takes an address off the list. */
   remove(email: string): void {
     this.sql("DELETE FROM accounts WHERE email = ?", email);
+  }
+
+  /**
+   * Notes that Cloudflare may let this address through. It is noted before Cloudflare is asked, so
+   * an answer that never comes leaves no address there that nobody knows of.
+   */
+  mayPass(email: string): void {
+    this.sql("INSERT OR IGNORE INTO loose(email) VALUES(?)", email);
+  }
+
+  /**
+   * Whom Cloudflare must let through, and whom it must not any more: everyone with an account or an
+   * invitation, against the noted addresses that have neither. Those who run the portal are in
+   * neither list: their way in is set up by hand and never touched.
+   */
+  atTheDoor(joining?: string): { let: string[]; stop: string[] } {
+    const guests = [...this.list().map((x) => x.email), ...(joining ? [joining] : [])].filter(
+      (x) => !this.owners.includes(x),
+    );
+    const noted = this.sql<{ email: string }>("SELECT email FROM loose").map((r) => r.email);
+    return { let: guests, stop: noted.filter((x) => !guests.includes(x) && !this.owners.includes(x)) };
+  }
+
+  /** Forgets noted addresses that Cloudflare has been told about. */
+  settled(emails: readonly string[]): void {
+    for (const email of emails) this.sql("DELETE FROM loose WHERE email = ?", email);
   }
 }

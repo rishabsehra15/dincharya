@@ -23,6 +23,7 @@ import { Hono } from "hono";
 import { bodyLimit } from "hono/body-limit";
 import { z } from "zod";
 import { Accounts, HOME, privateId } from "./accounts.ts";
+import { DoorError, doorOf } from "./door.ts";
 import { type DurableStub, type Env, originsOf, ownersOf } from "./env.ts";
 import { INTERNAL_HOST } from "./person-do.ts";
 
@@ -48,6 +49,8 @@ export class PortalDO extends DurableObject<Env> {
   private readonly portals = new Map<string, ReturnType<typeof createPortal>>();
   private accounts: Accounts | null = null;
   private front: Hono | null = null;
+  /** What lets invited people through to the login, where this deployment has it. */
+  private readonly door = doorOf(this.env);
   /** The first person of a new deployment, while they are being made. */
   private first: Promise<void> | null = null;
 
@@ -198,7 +201,9 @@ export class PortalDO extends DurableObject<Env> {
         ...(household === HOME ? {} : { maxPeople: 1 }),
         account: (r) => {
           const email = userOf(r);
-          return email ? { email, owner: household === HOME } : null;
+          if (!email) return null;
+          const owner = household === HOME;
+          return { email, owner, ...(owner && this.door ? { opensLogin: true } : {}) };
         },
       });
       this.portals.set(household, app);
@@ -217,7 +222,30 @@ export class PortalDO extends DurableObject<Env> {
       this.sql("DELETE FROM guests WHERE household = ?", household);
       this.portals.delete(household);
     }
+    accounts.mayPass(email);
     accounts.remove(email);
+  }
+
+  /**
+   * Has Cloudflare let the right addresses through, where this deployment can. `failed` is what the
+   * failure means for the person who asked.
+   */
+  private async settleDoor(accounts: Accounts, failed: string, joining?: string): Promise<void> {
+    if (!this.door) return;
+    if (joining) accounts.mayPass(joining);
+    let stopped: string[] = [];
+    try {
+      await this.door.settle(() => {
+        const guests = accounts.atTheDoor(joining);
+        stopped = guests.stop;
+        return guests;
+      });
+    } catch (e) {
+      throw new DoorError(`${(e as DoorError).message} ${failed}`);
+    }
+    // One of them can have been invited again while Cloudflare was writing: that note stays.
+    const { stop } = accounts.atTheDoor();
+    accounts.settled(stopped.filter((x) => stop.includes(x)));
   }
 
   /** What comes before any household's portal: signing up, invitations and leaving. */
@@ -236,16 +264,17 @@ export class PortalDO extends DurableObject<Env> {
       c.header("Cache-Control", "no-store");
     });
     app.use("/api/*", async (c, next) => (await otherLogin(c.req.raw, userOf(c.req.raw))) ?? next());
-    app.onError((err, c) =>
-      c.json(
+    app.onError((err, c) => {
+      if (err instanceof DoorError) return c.json({ error: err.message, kind: err.name }, 503);
+      return c.json(
         {
           error:
             err.name === "ZodError" ? "Some of these facts are not valid." : "That did not work. Try again.",
           kind: err.name,
         },
         err.name === "ZodError" ? 400 : 500,
-      ),
-    );
+      );
+    });
     const deny = (kind: string, error: string, email: string | null) =>
       Response.json({ error, kind, email }, { status: 403, headers: { "Cache-Control": "no-store" } });
 
@@ -287,13 +316,21 @@ export class PortalDO extends DurableObject<Env> {
     app.post("/api/invites", async (c) => {
       const no = ownerOnly(c.req.raw);
       if (no) return no;
-      accounts.invite(z.object({ email: address }).parse(await c.req.json()).email, Date.now());
+      const { email } = z.object({ email: address }).parse(await c.req.json());
+      // The login first: an invitation that the login does not know would lead to a closed door.
+      await this.settleDoor(accounts, "Nobody was invited.", email);
+      accounts.invite(email, Date.now());
       return c.json(accounts.list());
     });
     app.post("/api/invites/remove", async (c) => {
       const no = ownerOnly(c.req.raw);
       if (no) return no;
-      await this.removeAccount(accounts, z.object({ email: address }).parse(await c.req.json()).email);
+      const { email } = z.object({ email: address }).parse(await c.req.json());
+      await this.removeAccount(accounts, email);
+      await this.settleDoor(
+        accounts,
+        "The account is removed. Cloudflare still lets the address through to the login, until the next invitation or removal.",
+      );
       return c.json(accounts.list());
     });
     app.post("/api/account/delete", async (c) => {
@@ -305,6 +342,9 @@ export class PortalDO extends DurableObject<Env> {
           403,
         );
       await this.removeAccount(accounts, user);
+      // The account is gone whatever Cloudflare answers, and its owner does not wait for that. What
+      // fails here is done with the next change.
+      this.ctx.waitUntil(this.settleDoor(accounts, "").catch(() => {}));
       return c.json({ deleted: true });
     });
 

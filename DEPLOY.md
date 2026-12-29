@@ -50,14 +50,24 @@ While the app's publishing status is "Testing", Google ends every login after 7 
 A person you invite has an account of their own. You do not see their pages and they do not see yours.
 
 1. In Settings, "Invited people", enter the Google address they will use.
-2. Add the same address to the policy of your Access application.
-3. Send them the address, with what they need to know. For example:
-
-   > I have invited you to Dincharya: https://YOUR-ADDRESS. Sign in with this Google address, give four facts, then connect the Google account your tracker uses. Google will say that it has not verified the app; choose "Advanced", then continue. Only you see your pages. I run the server, so I could reach the stored data, and you can delete all of it in Settings.
+2. Add the same address to the policy of your Access application. Dincharya can do this for you (below).
+3. "Copy message" gives you a text with the link and what they need to know. Send it to them.
 
 Taking an address off the list deletes that account and its data. They can delete it themselves in Settings.
 
 The Access policy is a list of addresses on purpose. A policy that lets in any Google account would leave one lock where there are two, and strangers would use up the seats of the free plan.
+
+### Make an invitation one step
+
+Dincharya can add an invited address to your Access policy by itself, and take it out when the account is removed. Set it up once:
+
+1. In the [Zero Trust dashboard](https://one.dash.cloudflare.com/), under "Access controls", "Policies", you need a policy with the action **Allow** and an "Include" rule for **Emails**. The one you made in step 4 will do, when no other application uses it: a guest of Dincharya must not become a guest of your other pages. Keep your own address in it. Its id is in the address of its page.
+2. Create an [API token](https://dash.cloudflare.com/profile/api-tokens) with one permission, **Account, Access: Policies, Edit**, for this account only.
+3. In `apps/worker/wrangler.jsonc` set `GUEST_POLICY_ACCOUNT` to the id of your Cloudflare account and `GUEST_POLICY_ID` to the id of the policy. Run `npx wrangler secret put GUEST_POLICY_TOKEN` in `apps/worker`, and deploy.
+
+The next invitation also adds everyone you invited before. Dincharya changes only the addresses of guests in that policy, and never takes out one of `OWNER_EMAILS`. When Cloudflare does not answer, nobody is invited; an account that is removed is removed all the same, and its address leaves the policy with the next invitation or removal.
+
+Treat the token like a password. It can read and change the policies of every Access application in your account, so a thief could open those, or lock you out. Of Dincharya it opens the login and no account: the Worker still checks every token of Access and its own list of accounts. Do not give it a wider permission. "Zero Trust, Edit" would work too, but it can also change how people log in, and with that a thief could pose as you. (Checked on 29 December 2026: [the API](https://developers.cloudflare.com/api/resources/zero_trust/subresources/access/subresources/policies/methods/update/), [permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/).)
 
 Before you invite anyone, read [PRIVACY.md](PRIVACY.md): you become the keeper of their health data.
 
@@ -82,6 +92,9 @@ Then run the check of step 7 again. A deploy keeps all data.
 | `BASE_PATH`            | `wrangler.jsonc` vars | Empty: Dincharya is at the root of its address          |
 | `ALIAS_PATH`           | `wrangler.jsonc` vars | Not needed: an older path on another site to forward    |
 | `OWNER_EMAILS`         | `wrangler secret put` | The household that runs the server; empty is closed     |
+| `GUEST_POLICY_ACCOUNT` | `wrangler.jsonc` vars | Not needed: the Cloudflare account of that policy       |
+| `GUEST_POLICY_ID`      | `wrangler.jsonc` vars | Not needed: the Access policy that lets guests in       |
+| `GUEST_POLICY_TOKEN`   | `wrangler secret put` | Not needed: the token that may change policies          |
 | `GOOGLE_CLIENT_ID`     | `wrangler secret put` | The web OAuth client                                    |
 | `GOOGLE_CLIENT_SECRET` | `wrangler secret put` | The web OAuth client                                    |
 

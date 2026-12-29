@@ -228,6 +228,82 @@ describe("Settings: the invitations", () => {
     expect(await screen.findByRole("alert")).toHaveTextContent("This address has an account.");
     expect(screen.getByLabelText("Email address to invite")).toHaveValue("a@example.com");
   });
+
+  it("copies the message to send, for a person who has not joined", async () => {
+    // Arrange
+    const { user } = await openGroup("Invited people", {
+      people: { signedIn: { ...owner.signedIn, opensLogin: true } },
+      answers: { "/api/invites": () => json(invited) },
+    });
+    await screen.findByText("b@example.com");
+    expect(screen.queryByRole("link", { name: "Cloudflare Access" })).toBeNull();
+    expect(item("a@example.com").queryByRole("button", { name: /message/ })).toBeNull();
+
+    // Act
+    await user.click(screen.getByRole("button", { name: "Copy the message for b@example.com" }));
+
+    // Assert
+    expect(await screen.findByRole("button", { name: "Copied the message for b@example.com" })).toBeVisible();
+    const text = await navigator.clipboard.readText();
+    expect(text).toContain("I have invited you to Dincharya: http://localhost:3000/");
+    expect(text).toContain("1. Sign in with b@example.com.");
+    expect(text).toContain("I run the server, so I could reach the stored data");
+  });
+
+  it("shows the message where the browser does not let a page copy", async () => {
+    const { user } = await openGroup("Invited people", {
+      people: owner,
+      answers: { "/api/invites": () => json(invited) },
+    });
+    vi.spyOn(navigator.clipboard, "writeText").mockRejectedValue(new Error("not allowed"));
+    await user.click(await screen.findByRole("button", { name: "Copy the message for b@example.com" }));
+    expect(await screen.findByText(/^I have invited you to Dincharya/)).toBeVisible();
+    // Without a policy for guests the address is added by hand.
+    expect(screen.getByRole("link", { name: "Cloudflare Access" })).toBeVisible();
+  });
+
+  it("says on the row that a person is being removed, and invites nobody meanwhile", async () => {
+    // Arrange
+    const { user } = await openGroup("Invited people", {
+      people: owner,
+      answers: {
+        "GET /api/invites": () => json(invited),
+        "POST /api/invites/remove": () => new Promise<Response>(() => {}),
+      },
+    });
+
+    // Act
+    await user.click(await screen.findByRole("button", { name: "Remove a@example.com" }));
+    await user.click(screen.getByRole("button", { name: "Remove and delete their data" }));
+
+    // Assert
+    expect(await item("a@example.com").findByText("Removing")).toBeVisible();
+    expect(item("b@example.com").getByText("Invited, not signed up yet")).toBeVisible();
+    expect(screen.queryByText("Inviting")).toBeNull();
+  });
+
+  it("shows who is left when a removal is done here and Cloudflare says no", async () => {
+    // Arrange
+    let list = invited;
+    const { user } = await openGroup("Invited people", {
+      people: owner,
+      answers: {
+        "GET /api/invites": () => json(list),
+        "POST /api/invites/remove": () => {
+          list = invited.slice(1);
+          return json({ error: "Cloudflare said no (HTTP 403)." }, 502);
+        },
+      },
+    });
+
+    // Act
+    await user.click(await screen.findByRole("button", { name: "Remove a@example.com" }));
+    await user.click(screen.getByRole("button", { name: "Remove and delete their data" }));
+
+    // Assert
+    expect(await screen.findByRole("alert")).toHaveTextContent("Cloudflare said no (HTTP 403).");
+    await waitFor(() => expect(screen.queryByText("a@example.com")).toBeNull());
+  });
 });
 
 describe("Settings: an account of one's own", () => {

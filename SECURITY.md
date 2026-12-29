@@ -14,6 +14,7 @@ Fixes are made for the newest version on `main`.
 | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
 | A stranger opens the site                               | Cloudflare Access at the edge; the Worker checks the signed token again; an account is needed after that            |
 | A setting is missing                                    | Closed: with no Access audience or no owner addresses every request is refused                                      |
+| The token for invitations is stolen                     | It can change the policies of Access and not the login itself; an account is still needed after the login           |
 | One user reaches another user's data                    | The API of a household is made over its own people only; another id is answered as one that does not exist          |
 | A person makes themselves a member by editing a profile | Membership comes from the accounts table alone                                                                      |
 | Someone links their Google account to another person    | A sign-in is bound to the user who started it, uses PKCE and a random state, and can be finished once               |

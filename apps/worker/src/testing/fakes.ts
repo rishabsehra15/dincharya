@@ -6,7 +6,11 @@ import type { DurableNamespace, DurableState } from "../env.ts";
 export function fakeState() {
   const db = new Database(":memory:");
   let alarm: number | null = null;
+  const later: Array<Promise<unknown>> = [];
   const state: DurableState = {
+    waitUntil: (work) => {
+      later.push(work);
+    },
     storage: {
       sql: {
         exec(query: string, ...bindings: unknown[]) {
@@ -40,6 +44,8 @@ export function fakeState() {
     state,
     db,
     alarm: () => alarm,
+    /** Waits for the work that goes on after an answer. */
+    rest: () => Promise.all(later),
     tables: () =>
       (
         db.prepare("SELECT name FROM sqlite_master WHERE type = 'table'").all() as Array<{ name: string }>

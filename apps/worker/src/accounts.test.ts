@@ -4,6 +4,7 @@ import type { Invitation } from "./accounts.ts";
 import type { DurableState, Env } from "./env.ts";
 import worker, { PersonDO, PortalDO } from "./index.ts";
 import { fakeNamespace, idToken } from "./testing/fakes.ts";
+import { fakePolicy, GUEST_POLICY } from "./testing/guests.ts";
 
 const OWNER = "owner@example.com";
 const WIFE = "wife@example.com";
@@ -413,5 +414,139 @@ describe("leaving", () => {
     const res = await as(FRIEND, "POST", "/api/account/delete", undefined, { "x-dincharya-login": word });
     expect(res.status).toBe(409);
     expect((await people(FRIEND)).people).toHaveLength(1);
+  });
+});
+
+describe("an invitation that also opens the login", () => {
+  /** A deployment with a policy for guests in Cloudflare, which says no while `closed` is true. */
+  function withPolicy() {
+    const t = setup(GUEST_POLICY);
+    const at = { closed: false };
+    const cf = fakePolicy([OWNER], () =>
+      at.closed ? Response.json({ success: false }, { status: 403 }) : null,
+    );
+    vi.stubGlobal("fetch", cf.fetch);
+    return { ...t, cf, at };
+  }
+
+  it("lets the address through, with those invited before the policy was there", async () => {
+    // Arrange: one person was invited while there was no policy for guests.
+    const { as, env, portal, people } = setup();
+    await as(OWNER, "POST", "/api/invites", { email: OTHER });
+    expect((await people(OWNER)).signedIn).toEqual({ email: OWNER, owner: true });
+    const cf = fakePolicy([OWNER]);
+    vi.stubGlobal("fetch", cf.fetch);
+    Object.assign(env, GUEST_POLICY);
+    portal.evict();
+
+    // Act: the other owner invites; an owner's own address is no guest.
+    const res = await as(WIFE, "POST", "/api/invites", { email: " Friend@Example.com" });
+    await as(WIFE, "POST", "/api/invites", { email: WIFE });
+
+    // Assert
+    expect((res.json as Invitation[]).map((x) => x.email)).toEqual([OTHER, FRIEND]);
+    expect(cf.emails()).toEqual([OWNER, OTHER, FRIEND]);
+    expect((await people(OWNER)).signedIn).toEqual({ email: OWNER, owner: true, opensLogin: true });
+  });
+
+  it("invites nobody when Cloudflare says no", async () => {
+    const { as, at } = withPolicy();
+    at.closed = true;
+    const res = await as(OWNER, "POST", "/api/invites", { email: FRIEND });
+    expect([res.status, res.json]).toEqual([
+      503,
+      { error: "Cloudflare said no (HTTP 403). Nobody was invited.", kind: "DoorError" },
+    ]);
+    expect((await as(OWNER, "GET", "/api/invites")).json).toEqual([]);
+    expect((await as(FRIEND, "GET", "/api/people")).json).toMatchObject({ kind: "NotInvited" });
+  });
+
+  it("takes the address out when the owners remove a person, and when a person leaves", async () => {
+    const { as, signUp, people, portal, cf } = withPolicy();
+    await signUp(FRIEND);
+    await signUp(OTHER);
+    expect((await people(FRIEND)).signedIn).toEqual({ email: FRIEND, owner: false });
+    expect((await as(OWNER, "POST", "/api/invites/remove", { email: FRIEND })).status).toBe(200);
+    expect(cf.emails()).toEqual([OWNER, OTHER]);
+    expect((await as(OTHER, "POST", "/api/account/delete")).status).toBe(200);
+    await portal.stateOf("portal")?.rest();
+    expect(cf.emails()).toEqual([OWNER]);
+  });
+
+  it("never takes an owner's address out", async () => {
+    const { as, cf } = withPolicy();
+    expect((await as(WIFE, "POST", "/api/invites/remove", { email: OWNER })).status).toBe(200);
+    expect(cf.emails()).toEqual([OWNER]);
+  });
+
+  it("deletes the account also when Cloudflare says no, and closes the login with the next change", async () => {
+    // Arrange
+    const { as, signUp, portal, cf, at } = withPolicy();
+    await signUp(FRIEND);
+    await signUp(OTHER);
+    at.closed = true;
+
+    // Act
+    const removed = await as(OWNER, "POST", "/api/invites/remove", { email: FRIEND });
+    const left = await as(OTHER, "POST", "/api/account/delete");
+    await portal.stateOf("portal")?.rest();
+
+    // Assert: both are gone here, and the owner is told what is left.
+    expect([removed.status, (removed.json as { error: string }).error]).toEqual([
+      503,
+      "Cloudflare said no (HTTP 403). The account is removed. Cloudflare still lets the address through to the login, until the next invitation or removal.",
+    ]);
+    expect([left.status, left.json]).toEqual([200, { deleted: true }]);
+    expect((await as(OWNER, "GET", "/api/invites")).json).toEqual([]);
+    expect(cf.emails()).toEqual([OWNER, FRIEND, OTHER]);
+    at.closed = false;
+    await as(OWNER, "POST", "/api/invites", { email: "new@example.com" });
+    expect(cf.emails()).toEqual([OWNER, "new@example.com"]);
+  });
+
+  it("takes an address out again when the answer to its invitation was lost", async () => {
+    // Arrange: Cloudflare writes the policy, and the answer never comes.
+    const { as, cf } = withPolicy();
+    const real = cf.fetch;
+    vi.stubGlobal("fetch", async (url: string, init?: RequestInit) => {
+      const res = await real(url, init);
+      if (init?.method === "PUT") throw new Error("lost");
+      return res;
+    });
+    const res = await as(OWNER, "POST", "/api/invites", { email: FRIEND });
+    expect(res.json).toMatchObject({ error: "Cloudflare did not answer. Nobody was invited." });
+    expect(cf.emails()).toEqual([OWNER, FRIEND]);
+
+    // Act
+    vi.stubGlobal("fetch", real);
+    await as(OWNER, "POST", "/api/invites", { email: OTHER });
+
+    // Assert
+    expect(cf.emails()).toEqual([OWNER, OTHER]);
+  });
+
+  it("agrees with Cloudflare after an invitation and a removal of the same person at once", async () => {
+    // Arrange: both requests come from owners, so the user of the host is one of them.
+    const { as, cf } = withPolicy();
+    await as(OWNER, "POST", "/api/invites", { email: FRIEND });
+
+    // Act
+    await Promise.all([
+      as(OWNER, "POST", "/api/invites", { email: FRIEND }),
+      as(OWNER, "POST", "/api/invites/remove", { email: FRIEND }),
+    ]);
+
+    // Assert: whichever of the two was last, the list here and the policy say the same.
+    const here = ((await as(OWNER, "GET", "/api/invites")).json as Invitation[]).map((x) => x.email);
+    expect(cf.emails()).toEqual([OWNER, ...here]);
+  });
+
+  it("changes nothing for a login that may not invite", async () => {
+    const { as, signUp, cf } = withPolicy();
+    await signUp(FRIEND);
+    for (const path of ["/api/invites", "/api/invites/remove"])
+      expect((await as(FRIEND, "POST", path, { email: OTHER })).status).toBe(403);
+    expect((await as(OTHER, "POST", "/api/invites", { email: OTHER })).status).toBe(403);
+    expect(cf.emails()).toEqual([OWNER, FRIEND]);
   });
 });

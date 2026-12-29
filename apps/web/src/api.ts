@@ -321,7 +321,7 @@ export interface People {
   /** True while another person may be added to this household; absent counts as yes (an older server). */
   canAdd?: boolean;
   /** The account that is signed in, where the portal has accounts; null on the Mac. */
-  signedIn?: { email: string; owner: boolean } | null;
+  signedIn?: { email: string; owner: boolean; opensLogin?: boolean } | null;
 }
 
 export interface Invitation {
@@ -345,6 +345,8 @@ export function useInvite() {
         body: JSON.stringify({ email }),
       }),
     onSuccess: (list) => qc.setQueryData(["invites"], list),
+    // A removal can be done here and still fail in Cloudflare: the list says what is true.
+    onError: () => void qc.invalidateQueries({ queryKey: ["invites"] }),
   });
 }
 

@@ -11,13 +11,14 @@ import {
   useRemovePerson,
   useStatus,
 } from "../api.ts";
+import { withBase } from "../base.ts";
 import { SaveButton, TextField } from "../components/Field.tsx";
 import { browserZone } from "../pages/FactsForm.tsx";
 import { PersonFacts, readFacts } from "../pages/PersonFacts.tsx";
 import { SIGN_OUT } from "../pages/SignUp.tsx";
 import { setPerson } from "../person.ts";
 import { Sheet } from "../phone/Sheet.tsx";
-import { mayLeave } from "../route.tsx";
+import { mayLeave, SITE } from "../route.tsx";
 import { Ask, Group } from "./Group.tsx";
 import s from "./Settings.module.css";
 
@@ -157,14 +158,39 @@ export function People() {
   );
 }
 
+/** What an invited person needs to know, to be sent to them by the person who invites. */
+const messageFor = (email: string) =>
+  `I have invited you to ${SITE}: ${window.location.origin}${withBase("/")}
+
+1. Sign in with ${email}.
+2. Fill in four facts.
+3. Connect the Google account your tracker or watch uses. Google will say that it has not verified the app: choose "Advanced", then continue.
+
+Only you see your pages. I run the server, so I could reach the stored data, and you can delete all of it in Settings.`;
+
 /** The people invited to an account of their own. It shows who has joined and nothing about them. */
 export function Invites() {
+  const opensLogin = usePeople().data?.signedIn?.opensLogin;
+  const [copied, setCopied] = useState<string | null>(null);
+  /** The message itself, where the browser does not let a page copy. */
+  const [toCopy, setToCopy] = useState<string | null>(null);
+  const copy = async (to: string) => {
+    const text = messageFor(to);
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(to);
+      setToCopy(null);
+    } catch {
+      setToCopy(text);
+    }
+  };
   const q = useInvites();
   const change = useInvite();
   const [asking, setAsking] = useState<string | null>(null);
   const [email, setEmail] = useState("");
   const [sent, setSent] = useState(0);
   const list = q.data ?? [];
+  const leaving = change.isPending && change.variables.remove ? change.variables.email : null;
   const submit = (e: FormEvent) => {
     e.preventDefault();
     const to = email.trim();
@@ -195,7 +221,9 @@ export function Invites() {
               </span>
               <span>
                 <b>{x.email}</b>
-                <small>{x.joinedAt ? "Joined" : "Invited, not signed up yet"}</small>
+                <small>
+                  {leaving === x.email ? "Removing" : x.joinedAt ? "Joined" : "Invited, not signed up yet"}
+                </small>
               </span>
               {asking === x.email ? (
                 <Ask
@@ -212,19 +240,32 @@ export function Invites() {
                     : "They can no longer sign up."}
                 </Ask>
               ) : (
-                <button
-                  type="button"
-                  className={s.quiet}
-                  onClick={() => setAsking(x.email)}
-                  aria-label={`Remove ${x.email}`}
-                >
-                  Remove
-                </button>
+                <span className={s.acts}>
+                  {!x.joinedAt && (
+                    <button
+                      type="button"
+                      className={s.quiet}
+                      onClick={() => void copy(x.email)}
+                      aria-label={`${copied === x.email ? "Copied" : "Copy"} the message for ${x.email}`}
+                    >
+                      {copied === x.email ? "Copied" : "Copy message"}
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    className={s.quiet}
+                    onClick={() => setAsking(x.email)}
+                    aria-label={`Remove ${x.email}`}
+                  >
+                    Remove
+                  </button>
+                </span>
               )}
             </li>
           ))}
         </ul>
       )}
+      {toCopy && <p className={s.message}>{toCopy}</p>}
       <form className={s.inline} onSubmit={submit}>
         <TextField
           label="Email address to invite"
@@ -237,7 +278,7 @@ export function Invites() {
           required
         />
         <SaveButton
-          busy={change.isPending}
+          busy={change.isPending && !leaving}
           busyText="Inviting"
           done={sent}
           doneText="Invited"
@@ -251,13 +292,17 @@ export function Invites() {
           {change.error.message}
         </p>
       )}
-      <p className={s.said}>
-        Then let the same address through the login: add it to the policy of this site in{" "}
-        <a href="https://one.dash.cloudflare.com/" target="_blank" rel="noopener noreferrer">
-          Cloudflare Access
-        </a>
-        , and send them the link to this site.
-      </p>
+      {opensLogin ? (
+        <p className={s.said}>Then copy the message and send it to them. {SITE} sends nothing itself.</p>
+      ) : (
+        <p className={s.said}>
+          Then let the same address through the login: add it to the policy of this site in{" "}
+          <a href="https://one.dash.cloudflare.com/" target="_blank" rel="noopener noreferrer">
+            Cloudflare Access
+          </a>
+          . Copy the message and send it to them.
+        </p>
+      )}
     </Group>
   );
 }

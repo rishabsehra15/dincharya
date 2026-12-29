@@ -11,7 +11,7 @@ Dincharya is software you run yourself. There is no Dincharya company and no Din
 ## Where it goes
 
 - Into the database of the installation: a file on your machine, or a Durable Object of the Cloudflare account that runs it. Each person has a database of their own.
-- Nowhere else. There are no analytics, no error reporting and no fonts or scripts from other servers. The only outgoing requests go to Google, and in the hosted version to Cloudflare Access for its login keys.
+- Nowhere else. There are no analytics, no error reporting and no fonts or scripts from other servers. The only outgoing requests go to Google, and in the hosted version to Cloudflare: for the keys of its login and, where that is set up, to let the addresses of invited people through it.
 - The browser keeps which person was picked, and no health numbers.
 
 ## Who can see it

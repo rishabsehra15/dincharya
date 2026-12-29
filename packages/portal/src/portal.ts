@@ -108,6 +108,8 @@ export interface AccountInfo {
   email: string;
   /** True for the people who run the portal: they may invite others. */
   owner: boolean;
+  /** True where an invitation also lets the address through the login in front of the portal. */
+  opensLogin?: boolean;
 }
 
 /** The host names the user of each request; lower case, or null when it has no login. */
